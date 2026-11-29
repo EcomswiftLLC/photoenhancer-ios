@@ -1,0 +1,32 @@
+name: Kelvara ASC (proxy)
+
+# Runs EcomswiftLLC/kelvara-ios's ASC workflow with this repository's App Store Connect key secrets (same Apple team),
+# because the key can't be copied to the new repository without the owner. Remove once kelvara-ios has its own secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "call or job"
+        required: true
+        default: "call"
+      method:
+        description: "HTTP method (call mode)"
+        required: false
+        default: "GET"
+      path:
+        description: "API path (call mode) or job file (job mode)"
+        required: true
+      body:
+        description: "JSON body (call mode)"
+        required: false
+        default: ""
+
+jobs:
+  asc:
+    uses: EcomswiftLLC/kelvara-ios/.github/workflows/asc.yml@main
+    with:
+      mode: ${{ inputs.mode }}
+      method: ${{ inputs.method }}
+      path: ${{ inputs.path }}
+      body: ${{ inputs.body }}
+    secrets: inherit

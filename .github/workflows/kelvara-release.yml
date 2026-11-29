@@ -1,0 +1,11 @@
+name: Kelvara release (proxy)
+
+# Builds and uploads EcomswiftLLC/kelvara-ios with this repository's App Store Connect key secrets (same Apple team).
+# The build number is this workflow's run number. Remove once kelvara-ios has its own secrets.
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    uses: EcomswiftLLC/kelvara-ios/.github/workflows/release.yml@main
+    secrets: inherit
