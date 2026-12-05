@@ -37,7 +37,7 @@ struct ExportView: View {
                     .padding(.horizontal, CV.Space.m)
                     .padding(.bottom, CV.Space.xl)
                 }
-                .scrollBounceBehavior(.basedOnSize)
+                .scrollBounceBasedOnSizeCompat()
             }
             .cvScreen()
             .navigationTitle(model.isBatch ? "Export \(model.assets.count) photos" : "Export")

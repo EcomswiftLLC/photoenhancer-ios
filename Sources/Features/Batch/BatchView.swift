@@ -133,7 +133,7 @@ struct BatchView: View {
                     .padding(.horizontal, CV.Space.m)
                     .padding(.bottom, CV.Space.xl)
                 }
-                .scrollBounceBehavior(.basedOnSize)
+                .scrollBounceBasedOnSizeCompat()
             }
             .cvScreen()
             .navigationTitle("Batch, \(model.assets.count) photos")

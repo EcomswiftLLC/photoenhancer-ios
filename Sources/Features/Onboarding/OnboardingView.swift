@@ -46,7 +46,7 @@ struct OnboardingView: View {
                     }
                 }
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .scrollBounceBasedOnSizeCompat()
         }
         .cvScreen()
         .task {

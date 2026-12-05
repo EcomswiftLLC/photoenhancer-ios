@@ -43,7 +43,7 @@ struct EnhanceView: View {
                             .padding(.horizontal, CV.Space.m)
                             .padding(.vertical, CV.Space.m)
                     }
-                    .scrollBounceBehavior(.basedOnSize)
+                    .scrollBounceBasedOnSizeCompat()
                     .frame(maxHeight: min(260, geo.size.height * 0.34))
                 }
             }

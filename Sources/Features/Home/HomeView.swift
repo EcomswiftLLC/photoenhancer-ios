@@ -140,7 +140,7 @@ struct HomeView: View {
                 }
                 .padding(.bottom, CV.Space.xl)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .scrollBounceBasedOnSizeCompat()
         }
         .cvScreen()
         .overlay {
