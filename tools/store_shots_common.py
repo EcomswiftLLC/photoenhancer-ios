@@ -37,10 +37,9 @@ SLIDES = [
     ("restore", ["Bring back", "faded prints."], "Reduce scratches, dust, fading and yellowing."),
     ("colorize", ["Add colour to", "black and white."], "An estimated colour, full resolution kept."),
     ("portrait", ["Clearer faces,", "never new ones."], "Sharpens the faces it finds and blends them back."),
-    ("batch", ["Enhance many", "photos at once."], "Same settings for all, one ad for the batch."),
+    ("batch", ["Enhance many", "photos at once."], "Same settings for every photo in the batch."),
     ("export", ["JPG, PNG or HEIC,", "up to 8x."], "Keep or remove location data. No watermark."),
     ("home", ["Your photos never", "leave your device."], "Every model runs on your device. No account."),
-    ("settings", ["Free, with no", "account to make."], "Clear privacy choices. Open-source credits inside."),
 ]
 
 # Captures whose bottom edge carries pinned controls are shown whole instead of bleeding off the slide.
