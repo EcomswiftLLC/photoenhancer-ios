@@ -95,7 +95,7 @@ enum ToolKind: String, CaseIterable, Identifiable, Codable {
         case .denoise: return "circle.dotted"
         case .portrait: return "person.crop.square"
         case .colorize: return "paintpalette"
-        case .restore: return "photo.badge.checkmark"
+        case .restore: return symbolCompat("photo.badge.checkmark", else: "checkmark.rectangle")
         case .autoFix: return "wand.and.stars"
         case .sharpen: return "triangle.lefthalf.filled"
         }
