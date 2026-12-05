@@ -166,7 +166,7 @@ struct EnhanceView: View {
                 .padding(.horizontal, CV.Space.m)
             }
             .onAppear { proxy.scrollTo(model.selectedTool, anchor: .center) }
-            .onChange(of: model.selectedTool) { _, tool in
+            .onChangeCompat(of: model.selectedTool) { _, tool in
                 withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(tool, anchor: .center) }
             }
         }

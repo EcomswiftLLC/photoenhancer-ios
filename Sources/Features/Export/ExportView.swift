@@ -68,7 +68,7 @@ struct ExportView: View {
                     model.externalActionFinished(completed: saved, shared: false)
                 }
             }
-            .onChange(of: model.reviewRequested) { _, requested in
+            .onChangeCompat(of: model.reviewRequested) { _, requested in
                 guard requested else { return }
                 model.reviewRequested = false
                 // Shown a moment after the "Saved" confirmation appears, never over an ad or a share sheet.
@@ -141,7 +141,7 @@ struct ExportView: View {
                             .padding(.horizontal, CV.Space.s)
                             .background(CV.Palette.raised, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                             .onSubmit { model.customChanged() }
-                            .onChange(of: model.customLongSide) { _, _ in model.customTyped() }
+                            .onChangeCompat(of: model.customLongSide) { _, _ in model.customTyped() }
                             .accessibilityLabel(Text("Long side in pixels"))
                         Text("px").font(CV.Font.callout).foregroundStyle(CV.Palette.mist)
                     }

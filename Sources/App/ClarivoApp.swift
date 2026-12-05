@@ -24,7 +24,7 @@ struct ClarivoApp: App {
                 .preferredColorScheme(.dark)
                 .tint(CV.Palette.glacier)
         }
-        .onChange(of: scenePhase) { old, new in
+        .onChangeCompat(of: scenePhase) { old, new in
             if old == .background && new != .background { appState.returnedFromBackground() }
             if new == .background { appState.wentToBackground() }
         }
@@ -109,7 +109,7 @@ struct RootView: View {
         }
         .cvScreen()
         .task(id: appState.hasOnboarded) { await startAdsWhenReady() }
-        .onChange(of: ads.adsReady) { _, ready in
+        .onChangeCompat(of: ads.adsReady) { _, ready in
             if ready { RewardedGate.shared.preloadIfPossible() }
         }
     }

@@ -164,7 +164,7 @@ struct HomeView: View {
             }
             return true
         }
-        .onChange(of: pickerItems) { _, items in
+        .onChangeCompat(of: pickerItems) { _, items in
             guard !items.isEmpty else { return }
             Task {
                 model.importing = true
