@@ -111,7 +111,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Marketing URL | {BASE} | |
 | Privacy Policy URL | {BASE}privacy/ | |
 | Terms of Use | {BASE}terms/ (linked at the end of the description; Apple's standard EULA applies) | |
-| Platforms | iPhone and iPad (universal), iOS 17.0 or later | |
+| Platforms | iPhone and iPad (universal), iOS 16.0 or later | |
 
 Fallback names if Apple says "{t['name']}" is taken: {fallbacks}. Keep the keywords-first, brand-last pattern.
 

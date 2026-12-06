@@ -21,7 +21,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Marketing URL | https://ecomswiftllc.github.io/clarivo/ | |
 | Privacy Policy URL | https://ecomswiftllc.github.io/clarivo/privacy/ | |
 | Terms of Use | https://ecomswiftllc.github.io/clarivo/terms/ (linked at the end of the description; Apple's standard EULA applies) | |
-| Platforms | iPhone and iPad (universal), iOS 17.0 or later | |
+| Platforms | iPhone and iPad (universal), iOS 16.0 or later | |
 
 Fallback names if Apple says "Photo Enhancer HD: Clarivo" is taken: "Photo Enhancer HD: Clarix" (25); "Photo Enhancer HD: Crispa" (25); "AI Photo Enhancer: Clarivo" (26). Keep the keywords-first, brand-last pattern.
 
@@ -86,7 +86,7 @@ Every photo is processed on your device. Clarivo never uploads your photos, has 
 FREE, WITH ADS
 Clarivo is free. It shows a small banner on the home screen and a short video ad before you save or share a result; you always see your finished photo first. A whole batch needs one ad. If no ad is available, you can save for free. Ads are shown by Google AdMob; your photos are never shared with them.
 
-Works on iPhone and iPad with iOS 17 or later.
+Works on iPhone and iPad with iOS 16 or later.
 
 Terms of use: https://ecomswiftllc.github.io/clarivo/terms/
 Privacy policy: https://ecomswiftllc.github.io/clarivo/privacy/

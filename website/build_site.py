@@ -172,7 +172,7 @@ FAQ = [
     ("Does it need access to my photo library?",
      "<p>Not to open photos. You pick photos with the iOS photo picker or from Files, and Clarivo sees only what you choose. To save a result to Photos, it asks for add-only permission, which cannot read your library.</p>"),
     ("Which devices does it run on?",
-     "<p>iPhone and iPad with iOS 17 or iPadOS 17 or later.</p>"),
+     "<p>iPhone and iPad with iOS 16 or iPadOS 16 or later.</p>"),
     ("When can I download it?",
      "<p>Clarivo is not on the App Store yet, so there is no download link. This page will link to the App Store once the app is available.</p>"),
 ]
@@ -180,7 +180,7 @@ FAQ = [
 
 def jsonld():
     app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": SITE_NAME, "alternateName": "Clarivo",
-           "url": BASE, "applicationCategory": "PhotographyApplication", "operatingSystem": "iOS 17.0 or later",
+           "url": BASE, "applicationCategory": "PhotographyApplication", "operatingSystem": "iOS 16.0 or later",
            "description": "A free photo enhancer for iPhone and iPad: AI upscale 2x, 4x and 8x, unblur, noise reduction, portrait sharpening, colorize and old-photo restore, processed on the device.",
            "image": BASE + "assets/icon-512.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
            "publisher": {"@type": "Organization", "name": "Ecom Swift LLC"}}
