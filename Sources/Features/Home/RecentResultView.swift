@@ -32,6 +32,11 @@ struct RecentResultView: View {
                     if let status {
                         Label(status, systemImage: "checkmark.circle.fill").font(CV.Font.headline).foregroundStyle(CV.Palette.success)
                     }
+                    // Above the buttons: a tall photo can leave anything below them off screen.
+                    Text(AdDisclosure.export)
+                        .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("recent.adNote")
                     Button { save() } label: { Label("Save to Photos", systemImage: "photo.on.rectangle") }
                         .buttonStyle(.cvPrimaryWide)
                     HStack(spacing: CV.Space.s) {
@@ -40,10 +45,6 @@ struct RecentResultView: View {
                         Button { enhanceAgain() } label: { Label("Enhance again", systemImage: "wand.and.stars") }
                             .buttonStyle(.cvSecondaryWide)
                     }
-                    Text(AdDisclosure.export)
-                        .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("recent.adNote")
                     Button(role: .destructive) { confirmingDelete = true } label: {
                         Label("Delete from Recent", systemImage: "trash").foregroundStyle(CV.Palette.danger)
                     }
