@@ -94,8 +94,6 @@ final class ExportTests: XCTestCase {
         XCTAssertTrue(expected.capped)
         XCTAssertTrue(SizeCap.fits(expected.size))
         XCTAssertEqual(ExportSize.factor(1).title, "Original")
-        XCTAssertTrue(ExportSize.factor(8).needsUpscaleModel)
-        XCTAssertFalse(ExportSize.custom(9000).needsUpscaleModel)
     }
 
     func testFullExportWritesAFileWithoutModels() async throws {
@@ -127,6 +125,13 @@ final class ExportTests: XCTestCase {
         XCTAssertEqual(store.items().count, 0)
         XCTAssertFalse(FileManager.default.fileExists(atPath: store.url(of: item).path))
         try? FileManager.default.removeItem(at: folder)
+    }
+
+    func testEveryBundledSampleIsShown() {
+        let gallery = SampleLibrary.galleryNames()
+        XCTAssertEqual(gallery.count, 6)
+        XCTAssertEqual(Set(SampleLibrary.availableNames()), Set(gallery + [SampleLibrary.welcomePhoto]),
+                       "a bundled sample is neither on Home nor on the welcome screen")
     }
 
     func testSampleLibraryReadsTheCatalog() {

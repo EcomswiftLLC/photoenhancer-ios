@@ -49,8 +49,7 @@ enum EnhanceOperation: Equatable, Hashable, Codable {
         switch self {
         case .upscale, .denoise: return .superResolution
         case .colorize: return .colorize
-        // Unblur uses the deblur model when it is bundled, otherwise the super-resolution pass and classical
-        // sharpening, so it always works.
+        // Unblur is noise reduction, the super-resolution pass at 1x and classical sharpening, so it always works.
         case .unblur, .portrait, .denoiseLight, .restoreOld, .autoFix, .sharpen: return nil
         }
     }
@@ -105,7 +104,7 @@ enum ToolKind: String, CaseIterable, Identifiable, Codable {
     var blurb: String {
         switch self {
         case .upscale: return "Adds pixels with an on-device AI model, for crisp prints and crops."
-        case .unblur: return "Reduces motion blur and camera shake. It cannot bring back detail the camera never caught."
+        case .unblur: return "Firms up slightly soft or shaken photos. It cannot undo heavy blur or bring back detail the camera never caught."
         case .denoise: return "Smooths grain from low light. Light keeps the most texture, AI cleans the most."
         case .portrait: return "Finds faces and enhances them with the upscale model, blended softly into the photo."
         case .colorize: return "Adds natural colour to black-and-white photos. Colours are a model's best guess."
@@ -125,20 +124,19 @@ enum ToolKind: String, CaseIterable, Identifiable, Codable {
 }
 
 enum ModelKind: String, CaseIterable, Codable {
-    case superResolution, deblur, colorize
+    case superResolution, colorize
 
     /// Base name of the compiled model in the app bundle (`<name>.mlmodelc`).
     var resourceName: String {
         switch self {
         case .superResolution: return "ESRGANGeneral"
-        case .deblur: return "NAFNetDeblur"
         case .colorize: return "DDColorTiny"
         }
     }
 }
 
 enum EnhanceError: Error, Equatable {
-    /// The model this step needs is not in this build.
+    /// The model this step needs could not be loaded.
     case modelUnavailable(ModelKind)
     /// The photo could not be read.
     case unreadableImage
@@ -153,12 +151,7 @@ enum EnhanceError: Error, Equatable {
 
     var message: String {
         switch self {
-        case .modelUnavailable(let kind):
-            switch kind {
-            case .superResolution: return "The upscale model is not included in this build, so Upscale and AI Denoise are off."
-            case .deblur: return "The unblur model is not included in this build. Try Sharpen for mild softness."
-            case .colorize: return "The colorize model is not included in this build."
-            }
+        case .modelUnavailable: return "This enhancement could not start. Reinstall Clarivo and try again."
         case .unreadableImage: return "This file could not be opened as a photo. Try a JPEG, HEIC or PNG."
         case .cancelled: return "Stopped. Nothing was changed."
         case .memoryPressure: return "Your device ran low on memory, so Clarivo stopped. Try a smaller size or close other apps."
@@ -179,15 +172,6 @@ struct EnhanceNotes: Equatable {
     /// Colorize was asked for on a photo that already has colour.
     var alreadyColour = false
     var messages: [String] = []
-}
-
-/// A photo plus the steps to run on it.
-struct EnhanceJob {
-    var source: CGImage
-    var operations: [EnhanceOperation]
-
-    /// Steps in pipeline order, one per tool (the last one chosen for a tool wins).
-    var orderedOperations: [EnhanceOperation] { Recipe.normalized(operations) }
 }
 
 enum Recipe {

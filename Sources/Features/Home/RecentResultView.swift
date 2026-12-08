@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 
 /// A recent result: look at it again, share or save it (through the same single rewarded ad), enhance it further, or delete it.
 struct RecentResultView: View {
@@ -6,6 +7,7 @@ struct RecentResultView: View {
     let onEnhanceAgain: (PhotoAsset) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
     @State private var image: UIImage?
     @State private var shareURLs: [URL]?
     @State private var status: String?
@@ -38,6 +40,10 @@ struct RecentResultView: View {
                         Button { enhanceAgain() } label: { Label("Enhance again", systemImage: "wand.and.stars") }
                             .buttonStyle(.cvSecondaryWide)
                     }
+                    Text(AdDisclosure.export)
+                        .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("recent.adNote")
                     Button(role: .destructive) { confirmingDelete = true } label: {
                         Label("Delete from Recent", systemImage: "trash").foregroundStyle(CV.Palette.danger)
                     }
@@ -57,7 +63,12 @@ struct RecentResultView: View {
             .sheet(isPresented: Binding(get: { shareURLs != nil }, set: { if !$0 { shareURLs = nil } })) {
                 ShareSheet(urls: shareURLs ?? []) { completed in
                     shareURLs = nil
-                    if completed { status = "Shared." }
+                    if completed {
+                        status = "Shared."
+                        recordExport(.shared)
+                    } else {
+                        recordExport(.cancelled)
+                    }
                 }
             }
             .confirmationDialog("Delete this result?", isPresented: $confirmingDelete, titleVisibility: .visible) {
@@ -97,8 +108,10 @@ struct RecentResultView: View {
                         try await LibrarySaver.save([item])
                         status = "Saved to Photos."
                         CVHaptics.success()
+                        recordExport(.saved)
                     } catch {
                         status = nil
+                        recordExport(.failed)
                     }
                     RewardedGate.shared.exportEnded()
                 }
@@ -110,6 +123,17 @@ struct RecentResultView: View {
         RewardedGate.shared.requestExport {
             shareURLs = [fileURL]
             RewardedGate.shared.exportEnded()
+        }
+    }
+
+    /// Counts the save or share for the rating rule and asks with Apple's prompt when the rule allows it.
+    private func recordExport(_ outcome: ReviewPromptPolicy.Outcome) {
+        guard ReviewPromptTracker.shared.recordExport(outcome, adOrShareSheetOnScreen: RewardedGate.shared.isPresentingAd) else { return }
+        Task {
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            guard shareURLs == nil, !RewardedGate.shared.isPresentingAd else { return }
+            requestReview()
+            ReviewPromptTracker.shared.recordPromptShown()
         }
     }
 

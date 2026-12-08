@@ -11,14 +11,12 @@ final class Enhancer: @unchecked Sendable {
     let models: ModelProviding
     /// Overlap between neighbouring tiles, in model input pixels.
     static let overlap = 16
-    /// Unblur looks further around each pixel, so its tiles overlap more.
-    static let deblurOverlap = 32
-    /// The colorize model's `ab` output in Lab units per output unit (DDColor gives Lab units directly).
-    static var colorizeABScale: Float = 1
+    #if DEBUG
     /// What the last colorize run read from the model (type, shape, value ranges), for the quality report.
     static var lastColorizeDiagnostics = ""
     /// The exact model input of the last colorize run (quality report only).
     static var lastColorizeInput: CGImage?
+    #endif
     /// mean((|a| + |b|) / 2) below this means the colorize model produced no usable colour.
     static let minimumColorizeStrength: Float = 1.5
     /// Gaussian blur sigmas (model-input pixels) tried in turn on a colourless result.
@@ -51,11 +49,6 @@ final class Enhancer: @unchecked Sendable {
 
     func isAvailable(_ tool: ToolKind) -> Bool {
         guard let kind = tool.requiredModel else { return true }
-        return models.isAvailable(kind)
-    }
-
-    func isAvailable(_ operation: EnhanceOperation) -> Bool {
-        guard let kind = operation.requiredModel else { return true }
         return models.isAvailable(kind)
     }
 
@@ -128,12 +121,7 @@ final class Enhancer: @unchecked Sendable {
             let cleaned = try await superResolve(rgba, factor: 1, cancel: cancel, progress: progress)
             return try unwrap(rgba.blended(with: cleaned, amount: strength).makeCGImage())
         case .unblur:
-            if models.isAvailable(.deblur) {
-                let rgba = try pixels(image)
-                let out = try await deblur(rgba, cancel: cancel, progress: progress)
-                return try unwrap(out.makeCGImage())
-            }
-            return try await unblurWithoutDeblurModel(image, cancel: cancel, progress: progress)
+            return try await unblur(image, cancel: cancel, progress: progress)
         case .colorize:
             let rgba = try pixels(image)
             if LabColor.isAlreadyColour(rgba.resized(width: min(rgba.width, 256), height: max(1, rgba.height * min(rgba.width, 256) / rgba.width))) {
@@ -184,33 +172,9 @@ final class Enhancer: @unchecked Sendable {
 
     // MARK: Unblur
 
-    func deblur(_ image: RGBAImage, cancel: CancelToken, progress: @escaping (Double) -> Void) async throws -> RGBAImage {
-        guard let model = try await models.model(.deblur) else { throw EnhanceError.modelUnavailable(.deblur) }
-        guard let spec = ModelSpec(model: model), spec.inputWidth == spec.inputHeight, spec.inputWidth > Self.deblurOverlap * 2 else {
-            throw EnhanceError.modelFailed("Unexpected deblur model")
-        }
-        var input = image
-        input.makeOpaque()
-        let tile = spec.inputWidth
-        let run: (RGBAImage) throws -> RGBAImage = { source in
-            try TiledProcessor.process(source, tile: tile, overlap: Self.deblurOverlap, scale: 1, cancel: cancel, progress: progress) { tileIn in
-                let out = try ModelRunner.runImageModel(model, spec: spec, tile: tileIn)
-                return (out.width == tile && out.height == tile) ? out : out.resized(width: tile, height: tile)
-            }
-        }
-        let longSide = max(input.width, input.height)
-        guard longSide > Self.deblurWorkingLongSide else { return try run(input) }
-        // The model learned camera shake at about 1280 x 720. On a big photo the same shake spans many more pixels, so
-        // it runs on a copy at 2,048 px and only its correction is carried back to full size.
-        let small = PixelSize(width: input.width, height: input.height).fitting(longSide: Self.deblurWorkingLongSide)
-        let reduced = input.resized(width: small.width, height: small.height)
-        let corrected = try run(reduced)
-        return Self.transferCorrection(from: reduced, to: corrected, onto: input)
-    }
-
-    /// Unblur when the deblur model is not bundled: a little noise reduction (so sharpening does not lift grain), the
-    /// super-resolution model at 1x when it is bundled (cleaner, crisper edges), then luminance sharpening.
-    func unblurWithoutDeblurModel(_ image: CGImage, cancel: CancelToken, progress: @escaping (Double) -> Void) async throws -> CGImage {
+    /// A little noise reduction (so sharpening does not lift grain), the super-resolution model at 1x when it is bundled
+    /// (cleaner, crisper edges), then luminance sharpening.
+    func unblur(_ image: CGImage, cancel: CancelToken, progress: @escaping (Double) -> Void) async throws -> CGImage {
         var current = try unwrap(ClassicalOps.denoiseLight(image, strength: 0.2))
         progress(0.1)
         try cancel.check()
@@ -221,25 +185,6 @@ final class Enhancer: @unchecked Sendable {
         }
         try cancel.check()
         return try unwrap(ClassicalOps.sharpen(current, strength: 0.75))
-    }
-
-    /// Longest side unblur works at; larger photos get the correction of a reduced copy.
-    static let deblurWorkingLongSide = 2048
-
-    /// `full + upscale(after - before)`: adds the change a step made on a reduced copy to the full-size photo.
-    static func transferCorrection(from before: RGBAImage, to after: RGBAImage, onto full: RGBAImage) -> RGBAImage {
-        guard before.width == after.width, before.height == after.height else { return full }
-        // Signed difference, offset by 128 so it fits in bytes, then enlarged smoothly.
-        var diff = [UInt8](repeating: 128, count: before.pixels.count)
-        for i in 0..<diff.count where i % 4 != 3 {
-            diff[i] = UInt8(min(255, max(0, Int(after.pixels[i]) - Int(before.pixels[i]) + 128)))
-        }
-        let enlarged = RGBAImage(width: before.width, height: before.height, pixels: diff).resized(width: full.width, height: full.height)
-        var out = full.pixels
-        for i in 0..<out.count where i % 4 != 3 {
-            out[i] = UInt8(min(255, max(0, Int(out[i]) + Int(enlarged.pixels[i]) - 128)))
-        }
-        return RGBAImage(width: full.width, height: full.height, pixels: out)
     }
 
     // MARK: Colorize
@@ -260,7 +205,9 @@ final class Enhancer: @unchecked Sendable {
         for sigma in Self.colorizeRetryBlurs {
             try cancel.check()
             let fed = sigma > 0 ? (Self.blurred(small, sigma: sigma) ?? small) : small
+            #if DEBUG
             Self.lastColorizeInput = ModelRunner.standardImage(fed)
+            #endif
             let input = try ModelRunner.inputValue(for: model, spec: spec, tile: fed)
             let provider = try MLDictionaryFeatureProvider(dictionary: [spec.inputName: input])
             let result = try await model.prediction(from: provider)
@@ -270,16 +217,12 @@ final class Enhancer: @unchecked Sendable {
             let a = try ModelRunner.plane(array, channel: 0)
             let b = try ModelRunner.plane(array, channel: 1)
             let strength = Self.meanColour(a.values, b.values)
+            #if DEBUG
             Self.lastColorizeDiagnostics = "blur \(sigma) strength \(strength) "
                 + "a[\(a.values.min() ?? 0), \(a.values.max() ?? 0)] b[\(b.values.min() ?? 0), \(b.values.max() ?? 0)]"
+            #endif
             if strength >= Self.minimumColorizeStrength {
-                let scale = Self.colorizeABScale
-                return LabColor.merge(
-                    lightnessOf: image,
-                    a: scale == 1 ? a.values : a.values.map { $0 * scale },
-                    b: scale == 1 ? b.values : b.values.map { $0 * scale },
-                    planeWidth: a.width, planeHeight: a.height
-                )
+                return LabColor.merge(lightnessOf: image, a: a.values, b: b.values, planeWidth: a.width, planeHeight: a.height)
             }
         }
         try cancel.check()

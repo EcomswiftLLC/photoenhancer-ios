@@ -56,21 +56,6 @@ enum LabColor {
         return toSRGB[Int((clamped * Float(linearSteps)).rounded())]
     }
 
-    /// The photo's lightness only, as grey RGB (what DDColor expects as input: L with a = b = 0).
-    static func grayscaleLightness(_ image: RGBAImage) -> RGBAImage {
-        var out = image.pixels
-        out.withUnsafeMutableBufferPointer { p in
-            var i = 0
-            while i < p.count {
-                let L = lab(r: p[i], g: p[i + 1], b: p[i + 2]).L
-                let (r, g, b) = rgb(L: L, a: 0, b: 0)
-                p[i] = r; p[i + 1] = g; p[i + 2] = b; p[i + 3] = 255
-                i += 4
-            }
-        }
-        return RGBAImage(width: image.width, height: image.height, pixels: out)
-    }
-
     /// Combines the full-resolution lightness of `image` with `a`/`b` planes of any size (bilinear sampled).
     static func merge(lightnessOf image: RGBAImage, a: [Float], b: [Float], planeWidth: Int, planeHeight: Int, amount: Float = 1) -> RGBAImage {
         guard planeWidth > 0, planeHeight > 0, a.count == planeWidth * planeHeight, b.count == a.count else { return image }

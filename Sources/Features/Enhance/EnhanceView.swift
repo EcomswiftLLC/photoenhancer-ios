@@ -7,8 +7,10 @@ struct EnhanceView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showingExport = false
     @State private var confirmingClose = false
+    #if DEBUG
     var initialZoom: CGFloat = 1
     var startsInExport = false
+    #endif
 
     init(asset: PhotoAsset, initial: ToolSettings? = nil, selected: ToolKind? = nil) {
         let model = EnhanceModel(asset: asset, initial: initial)
@@ -16,11 +18,14 @@ struct EnhanceView: View {
         _model = StateObject(wrappedValue: model)
     }
 
+    #if DEBUG
+    /// Store captures open a prepared workspace.
     init(model: EnhanceModel, initialZoom: CGFloat = 1, startsInExport: Bool = false) {
         _model = StateObject(wrappedValue: model)
         self.initialZoom = initialZoom
         self.startsInExport = startsInExport
     }
+    #endif
 
     var body: some View {
         GeometryReader { geo in
@@ -51,7 +56,9 @@ struct EnhanceView: View {
         .cvScreen()
         .task {
             await model.load()
+            #if DEBUG
             if startsInExport { showingExport = true }
+            #endif
         }
         .sheet(isPresented: $showingExport) {
             ExportView(model: ExportModel(asset: model.asset, recipe: model.recipe, size: model.defaultExportSize,
@@ -102,7 +109,7 @@ struct EnhanceView: View {
             if model.beforeImage == nil && model.errorMessage == nil {
                 ProgressView().tint(CV.Palette.glacier)
             }
-            CompareView(before: model.beforeImage, after: model.afterImage, divider: $model.divider, initialZoom: initialZoom)
+            comparison
                 .clipShape(RoundedRectangle(cornerRadius: CV.Radius.tile, style: .continuous))
             if model.isProcessing {
                 VStack {
@@ -115,6 +122,14 @@ struct EnhanceView: View {
                 .allowsHitTesting(false)
             }
         }
+    }
+
+    private var comparison: CompareView {
+        #if DEBUG
+        return CompareView(before: model.beforeImage, after: model.afterImage, divider: $model.divider, initialZoom: initialZoom)
+        #else
+        return CompareView(before: model.beforeImage, after: model.afterImage, divider: $model.divider)
+        #endif
     }
 
     @ViewBuilder
@@ -175,28 +190,25 @@ struct EnhanceView: View {
     private func toolButton(_ tool: ToolKind, compact: Bool) -> some View {
         let selected = model.selectedTool == tool
         let on = model.settings.enabled.contains(tool)
-        let available = model.isAvailable(tool)
         return Button {
             model.selectedTool = tool
         } label: {
             Group {
                 if compact {
                     VStack(spacing: 6) {
-                        toolIcon(tool, on: on, available: available)
+                        toolIcon(tool, on: on)
                         Text(tool.shortTitle).font(CV.Font.caption).lineLimit(1).fixedSize()
                     }
                     .frame(minWidth: 72, minHeight: 64)
                     .padding(.horizontal, 6)
                 } else {
                     HStack(spacing: CV.Space.m) {
-                        toolIcon(tool, on: on, available: available)
+                        toolIcon(tool, on: on)
                         Text(tool.title).font(CV.Font.body)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                         if on {
                             Text("On").font(CV.Font.label).foregroundStyle(CV.Palette.glacier)
-                        } else if !available {
-                            Image(systemName: "lock").font(.system(size: 12)).foregroundStyle(CV.Palette.mist)
                         }
                     }
                     .padding(.horizontal, CV.Space.m)
@@ -213,24 +225,20 @@ struct EnhanceView: View {
                     .strokeBorder(selected ? CV.Palette.glacier.opacity(0.7) : Color.clear, lineWidth: 1)
             )
             .contentShape(Rectangle())
-            .opacity(available ? 1 : 0.5)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(tool.title))
-        .accessibilityValue(Text(available ? (on ? "On" : "Off") : "Not available in this build"))
+        .accessibilityValue(Text(on ? "On" : "Off"))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private func toolIcon(_ tool: ToolKind, on: Bool, available: Bool) -> some View {
+    private func toolIcon(_ tool: ToolKind, on: Bool) -> some View {
         Image(systemName: tool.symbol)
             .font(.system(size: 18, weight: .regular))
             .frame(width: 26, height: 26)
             .overlay(alignment: .topTrailing) {
                 if on {
                     Circle().fill(CV.Palette.glacier).frame(width: 7, height: 7).offset(x: 4, y: -2)
-                } else if !available {
-                    Image(systemName: "lock.fill").font(.system(size: 9, weight: .semibold))
-                        .foregroundStyle(CV.Palette.mist).offset(x: 6, y: -4)
                 }
             }
             .accessibilityHidden(true)
@@ -259,7 +267,6 @@ struct EnhanceView: View {
 
     private var controls: some View {
         let tool = model.selectedTool
-        let available = model.isAvailable(tool)
         return VStack(alignment: .leading, spacing: CV.Space.m) {
                 Toggle(isOn: Binding(
                     get: { model.settings.enabled.contains(tool) },
@@ -268,17 +275,14 @@ struct EnhanceView: View {
                     Text(tool.title).font(CV.Font.title(18)).foregroundStyle(CV.Palette.pearl)
                 }
                 .tint(CV.Palette.glacier)
-                .disabled(!available)
                 .frame(minHeight: 44)
 
-                Text(available ? tool.blurb : (tool.requiredModel.map { EnhanceError.modelUnavailable($0).message } ?? tool.blurb))
+                Text(tool.blurb)
                     .font(CV.Font.callout)
                     .foregroundStyle(CV.Palette.mist)
                     .fixedSize(horizontal: false, vertical: true)
 
-                if available {
-                    parameters(for: tool)
-                }
+                parameters(for: tool)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -303,8 +307,7 @@ struct EnhanceView: View {
         case .denoise:
             CVChipFlow {
                 ForEach(ToolSettings.DenoiseMode.allCases) { mode in
-                    CVChip(title: mode.title, selected: model.settings.denoiseMode == mode,
-                           enabled: mode == .light || model.isAvailable(.upscale)) {
+                    CVChip(title: mode.title, selected: model.settings.denoiseMode == mode) {
                         model.settings.denoiseMode = mode
                         model.setEnabled(.denoise, true)
                     }

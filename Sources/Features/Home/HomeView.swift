@@ -53,14 +53,12 @@ final class HomeModel: ObservableObject {
 
     nonisolated static func sampleData() -> [SampleCardData] {
         let entries = SampleLibrary.catalog()
-        // samples.json lists the gallery first; the sharp originals after it are reference copies for tests.
-        let names = entries.isEmpty ? SampleLibrary.availableNames() : Array(SampleLibrary.availableNames().prefix(Self.galleryCount))
-        var result: [SampleCardData] = names.map { name in
+        var result: [SampleCardData] = SampleLibrary.galleryNames().map { name in
             let entry = entries.first { $0.name == name }
             return SampleCardData(
                 name: name,
                 title: entry?.title ?? SampleLibrary.titleFromName(name),
-                tool: entry?.tool.flatMap { ToolKind(rawValue: $0) ?? Self.toolAlias($0) },
+                tool: entry?.tool.flatMap { $0 == "restoreOld" ? ToolKind.restore : ToolKind(rawValue: $0) },
                 thumbnail: SampleLibrary.image(named: name, maxPixel: 520),
                 makeAsset: { PhotoAsset.sample(named: name) }
             )
@@ -76,18 +74,6 @@ final class HomeModel: ObservableObject {
         #endif
         return result
     }
-
-    nonisolated static let galleryCount = 7
-
-    nonisolated static func toolAlias(_ text: String) -> ToolKind? {
-        switch text.lowercased() {
-        case "restore", "restoreold", "old", "restore-old": return .restore
-        case "auto", "autofix", "auto-fix": return .autoFix
-        case "deblur": return .unblur
-        case "upscale2x", "upscale4x", "upscale8x", "super-resolution": return .upscale
-        default: return nil
-        }
-    }
 }
 
 struct HomeView: View {
@@ -100,7 +86,6 @@ struct HomeView: View {
     @State private var batchSession: WorkSession?
     @State private var openResult: HistoryStore.Item?
     @State private var dropTargeted = false
-    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         GeometryReader { geo in
@@ -117,7 +102,8 @@ struct HomeView: View {
                             }
                             .frame(width: CV.Layout.homeRail)
                             VStack(alignment: .leading, spacing: CV.Space.l) {
-                                samplesSection(columns: max(3, Int((geo.size.width - CV.Layout.homeRail - 96) / 230)))
+                                // Three or six, so the six samples always fill whole rows.
+                                samplesSection(columns: geo.size.width - CV.Layout.homeRail - 96 >= 1020 ? 6 : 3)
                                 recentSection(columns: max(4, Int((geo.size.width - CV.Layout.homeRail - 96) / 170)))
                                 CVInlineBanner(slot: bannerSlot)
                             }
@@ -278,10 +264,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: CV.Space.s) {
                 CVSectionTitle(text: "Try a sample")
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: CV.Space.s), count: columns), spacing: CV.Space.s) {
-                    // Whole rows only, so the grid never ends on a lone tile.
-                    let shown = model.samples.count > columns
-                        ? Array(model.samples.prefix(model.samples.count / columns * columns)) : model.samples
-                    ForEach(shown) { card in
+                    ForEach(model.samples) { card in
                         Button {
                             guard let asset = card.asset() else { return }
                             var initial: ToolSettings?

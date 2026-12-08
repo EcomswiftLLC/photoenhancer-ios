@@ -9,6 +9,11 @@ enum AdsLog {
     )
 }
 
+/// The one sentence shown beside every gated action, on the welcome screen and in Settings, whether or not an ad has loaded.
+enum AdDisclosure {
+    static let export = "Saving or sharing may ask you to watch a short ad first, when one is available."
+}
+
 /// Reads ad configuration from Info.plist (filled from Config/*.xcconfig). Ids are never hardcoded in Swift.
 enum AdsConfiguration {
     static let bannerKey = "CVBannerAdUnitID"
@@ -32,6 +37,7 @@ enum AdsConfiguration {
 
     // MARK: Test devices (debug builds only)
 
+    #if DEBUG
     /// DEBUG ONLY. Add your own device's hashed id between the brackets to get test ads on a real device.
     /// The id is printed in the Xcode console on the first ad request, in the line that starts with
     /// "To get test ads on this device, set: ...". Leave this list empty for anything you commit or ship.
@@ -40,6 +46,7 @@ enum AdsConfiguration {
     private static let debugTestDeviceIdentifiers: [String] = [
         // "00000000000000000000000000000000",
     ]
+    #endif
 
     /// Always empty in Release builds.
     static var testDeviceIdentifiers: [String] {

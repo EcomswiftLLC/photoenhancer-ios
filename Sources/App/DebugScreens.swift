@@ -11,7 +11,7 @@ enum DebugScreens {
     }
 
     /// Every screen CI screenshots (see SCREENS in .github/workflows/ios.yml).
-    static let names = ["onboarding", "home", "enhance", "enhance-tools", "export", "batch", "settings", "licenses"]
+    static let names = ["onboarding", "home", "enhance", "enhance-tools", "export", "batch", "recent-result", "settings", "licenses"]
 
     @MainActor @ViewBuilder
     static func view(for screen: String) -> some View {
@@ -33,10 +33,27 @@ enum DebugScreens {
                                           before: DebugFixtures.preview(), after: DebugFixtures.preview()))
         case "batch":
             BatchView(assets: DebugFixtures.batchAssets())
+        case "recent-result":
+            SeededRecentResult()
         case let name where name.hasPrefix("shot-"):
             StoreScreens.view(for: String(name.dropFirst("shot-".count)))
         default:
             HomeView()
+        }
+    }
+}
+
+/// The Recent result screen, opened on a real engine result.
+private struct SeededRecentResult: View {
+    @State private var item: HistoryStore.Item?
+
+    var body: some View {
+        Group {
+            if let item { RecentResultView(item: item) { _ in } } else { CV.Palette.ink.ignoresSafeArea() }
+        }
+        .task {
+            await Task.detached(priority: .userInitiated) { await StoreScreens.seedHistory() }.value
+            item = HistoryStore.shared.items().first
         }
     }
 }

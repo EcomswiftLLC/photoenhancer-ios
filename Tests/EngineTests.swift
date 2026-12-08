@@ -90,7 +90,7 @@ final class RecipeTests: XCTestCase {
         XCTAssertEqual(EnhanceOperation.upscale(factor: 2).requiredModel, .superResolution)
         XCTAssertEqual(EnhanceOperation.denoise(strength: 1).requiredModel, .superResolution)
         XCTAssertNil(EnhanceOperation.denoiseLight(strength: 1).requiredModel)
-        XCTAssertNil(EnhanceOperation.unblur.requiredModel, "Unblur works without the deblur model")
+        XCTAssertNil(EnhanceOperation.unblur.requiredModel, "Unblur needs no model")
         XCTAssertEqual(EnhanceOperation.colorize.requiredModel, .colorize)
         XCTAssertNil(EnhanceOperation.portrait.requiredModel, "Portrait falls back to classical enhancement")
         for tool in ToolKind.allCases {
@@ -113,8 +113,8 @@ final class RecipeTests: XCTestCase {
         for preset in ToolSettings.Preset.allCases {
             XCTAssertFalse(preset.settings.recipe.isEmpty, preset.title)
         }
-        XCTAssertEqual(ToolSettings.Preset.upscale4x.requiredModels, [.superResolution])
-        XCTAssertTrue(ToolSettings.Preset.autoEnhance.requiredModels.isEmpty)
+        XCTAssertEqual(ToolSettings.Preset.upscale4x.settings.recipe.compactMap(\.requiredModel), [.superResolution])
+        XCTAssertTrue(ToolSettings.Preset.autoEnhance.settings.recipe.compactMap(\.requiredModel).isEmpty)
     }
 }
 
@@ -264,15 +264,6 @@ final class EngineTests: XCTestCase {
         // Far from the scratch nothing changes.
         let far = (100 * 200 + 20) * 4
         XCTAssertLessThan(abs(Int(out.pixels[far]) - 120), 6)
-    }
-
-    func testTransferCorrectionAddsTheSmallChange() {
-        let before = RGBAImage(width: 10, height: 10, pixels: [UInt8](repeating: 100, count: 400))
-        let after = RGBAImage(width: 10, height: 10, pixels: [UInt8](repeating: 110, count: 400))
-        let full = RGBAImage(width: 40, height: 40, pixels: [UInt8](repeating: 50, count: 6400))
-        let out = Enhancer.transferCorrection(from: before, to: after, onto: full)
-        XCTAssertEqual(out.width, 40)
-        XCTAssertEqual(Int(out.pixels[(20 * 40 + 20) * 4]), 60)
     }
 
     func testBlendAndResize() {

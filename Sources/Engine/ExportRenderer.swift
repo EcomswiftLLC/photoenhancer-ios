@@ -3,7 +3,7 @@ import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 
-/// A photo to enhance: an imported file (its original bytes and metadata), a bundled sample, or a generated debug image.
+/// A photo to enhance: an imported file (its original bytes and metadata) or a bundled sample.
 struct PhotoAsset: Identifiable {
     let id = UUID()
     var title: String
@@ -36,10 +36,13 @@ struct PhotoAsset: Identifiable {
         return PhotoAsset(title: SampleLibrary.title(for: name), data: nil, url: url, generated: nil, metadata: nil, uprightSize: info.uprightSize)
     }
 
+    #if DEBUG
+    /// A drawn test picture, for debug screens when no sample is bundled.
     static func generated(_ image: CGImage, title: String) -> PhotoAsset {
         PhotoAsset(title: title, data: nil, url: nil, generated: image, metadata: nil,
                    uprightSize: PixelSize(width: image.width, height: image.height))
     }
+    #endif
 
     /// Decodes upright at most `maxPixel` on the long side.
     func decode(maxPixel: Int) -> CGImage? {
@@ -77,13 +80,6 @@ enum ExportSize: Hashable {
         case .custom: return "Custom"
         }
     }
-
-    var needsUpscaleModel: Bool {
-        switch self {
-        case .factor(let f): return f > 1
-        case .custom: return false
-        }
-    }
 }
 
 struct ExportOptions: Equatable {
@@ -105,7 +101,9 @@ struct ExportItem: Identifiable, Equatable {
     var utType: UTType { format.utType }
     var byteCount: Int { (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0 }
 
+    #if DEBUG
     func deleteFile() { try? FileManager.default.removeItem(at: url) }
+    #endif
 }
 
 /// Makes the full-resolution export: replays the recipe on the original photo at the chosen size and writes the file.

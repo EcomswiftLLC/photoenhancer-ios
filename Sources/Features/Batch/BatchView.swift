@@ -17,13 +17,6 @@ final class BatchModel: ObservableObject {
     init(assets: [PhotoAsset], enhancer: Enhancer = .shared) {
         self.assets = assets
         self.enhancer = enhancer
-        if !isAvailable(preset) {
-            preset = ToolSettings.Preset.allCases.first(where: { isAvailable($0) }) ?? .autoEnhance
-        }
-    }
-
-    func isAvailable(_ preset: ToolSettings.Preset) -> Bool {
-        preset.requiredModels.allSatisfy { enhancer.models.isAvailable($0) }
     }
 
     func loadThumbnails() async {
@@ -42,7 +35,6 @@ final class BatchModel: ObservableObject {
     }
 
     func choose(_ preset: ToolSettings.Preset) {
-        guard isAvailable(preset) else { return }
         self.preset = preset
         runPreview()
     }
@@ -100,10 +92,6 @@ struct BatchView: View {
 
     init(assets: [PhotoAsset]) {
         _model = StateObject(wrappedValue: BatchModel(assets: assets))
-    }
-
-    init(model: BatchModel) {
-        _model = StateObject(wrappedValue: model)
     }
 
     var body: some View {
@@ -217,7 +205,6 @@ struct BatchView: View {
         VStack(alignment: .leading, spacing: CV.Space.s) {
             CVSectionTitle(text: "Enhance every photo with")
             ForEach(ToolSettings.Preset.allCases) { preset in
-                let available = model.isAvailable(preset)
                 let selected = model.preset == preset
                 Button { model.choose(preset) } label: {
                     HStack(spacing: CV.Space.m) {
@@ -227,7 +214,7 @@ struct BatchView: View {
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(preset.title).font(CV.Font.headline).foregroundStyle(CV.Palette.pearl)
-                            Text(available ? preset.detail : "Needs an AI model that is not in this build.")
+                            Text(preset.detail)
                                 .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -246,8 +233,6 @@ struct BatchView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .disabled(!available)
-                .opacity(available ? 1 : 0.6)
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
             Button {
@@ -258,9 +243,10 @@ struct BatchView: View {
             .buttonStyle(.cvPrimaryWide)
             .disabled(model.assets.isEmpty || model.previewing)
             .padding(.top, CV.Space.s)
-            Text("Saving the whole batch shows at most one short ad.")
+            Text(AdDisclosure.export + " One ad covers the whole batch.")
                 .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("batch.adNote")
         }
     }
 }

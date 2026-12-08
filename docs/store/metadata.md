@@ -8,13 +8,13 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Name | Photo Enhancer HD: Clarivo | 26 of 30 |
 | Subtitle | Unblur, Upscale & Sharpen | 25 of 30 |
 | Home screen name | Clarivo | |
-| Promotional text | see below | 131 of 170 |
+| Promotional text | see below | 125 of 170 |
 | Keywords | ai,quality,restore,old,colorize,blurry,fix,resolution,clear,denoise,4k,pixel,face,clarity,picture | 97 of 100 |
-| Description | see below | 2745 of 4000 |
+| Description | see below | 2764 of 4000 |
 | What's New (1.0) | see below | 188 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Graphics & Design | |
-| Price | Free with ads (AdMob banner on Home + rewarded ad before save/share, free when no ad is available), no IAP | |
+| Price | Free with ads (AdMob banner on Home + rewarded ad before save/share when one is available), no IAP | |
 | Bundle id | com.ecomswift.photoenhancer | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | https://ecomswiftllc.github.io/clarivo/support/ | |
@@ -30,13 +30,13 @@ sharpen are already indexed), no spaces, no repeated stem, no other app's brand.
 words, so searches such as "ai photo enhancer", "photo quality", "old photo restore", "colorize photo", "fix blurry
 picture", "increase resolution", "4k upscale" and "clear photo" are covered.
 
-## Promotional text (131 of 170)
+## Promotional text (125 of 170)
 
 ```
-Make photos sharper, cleaner and larger in a few taps. AI upscale up to 8x, unblur, colorize and restore, all on your device. Free.
+Make photos sharper, cleaner and larger in a few taps. AI upscale up to 8x, unblur, colorize and restore, all on your device.
 ```
 
-## Description (2745 of 4000)
+## Description (2764 of 4000)
 
 Honest wording (docs/DESIGN.md section 8): enhance, sharpen, upscale; never "recover lost detail" or face reconstruction;
 the heavy-blur limit and the ad model are stated plainly; no star or review claims, no competitor names.
@@ -50,9 +50,9 @@ AI UPSCALE 2x, 4x AND 8x
 - Large photos are processed in tiles, so even big files stay smooth on your device
 
 UNBLUR AND SHARPEN
-- Unblur reduces mild blur and camera shake with an on-device AI pass plus sharpening
+- Unblur firms up photos with slight softness or shake: noise cleanup, an on-device AI pass and sharpening
 - Sharpen with a strength slider for photos that are only a little soft
-- Honest note: heavy blur can improve, but detail that the camera never captured cannot be brought back
+- Honest note: Unblur cannot undo heavy blur or bring back detail that the camera never captured
 
 REMOVE NOISE
 - Clean up grain from low light and high ISO, with a strength slider that blends with the original
@@ -84,7 +84,7 @@ PRIVATE BY DESIGN
 Every photo is processed on your device. Clarivo never uploads your photos, has no account and needs no photo library access to open a photo: you choose each photo in Apple's picker. It only asks for permission to add photos when you save.
 
 FREE, WITH ADS
-Clarivo is free. It shows a small banner on the home screen and a short video ad before you save or share a result; you always see your finished photo first. A whole batch needs one ad. If no ad is available, you can save for free. Ads are shown by Google AdMob; your photos are never shared with them.
+Clarivo is free. It shows a small banner on the home screen, and saving or sharing may ask you to watch a short ad first, when one is available. You see the result before you save it, and a whole batch needs only one ad. Ads are shown by Google AdMob; your photos are never shared with them.
 
 Works on iPhone and iPad with iOS 16 or later.
 
@@ -95,7 +95,7 @@ Support: support@ecomswiftllc.com
 
 Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was
 cut or renamed): 2x/4x/8x, 8x capped at 8192 px long side and 48 MP with a notice (docs/ARCHITECTURE.md feature 1);
-tiled processing; AI upscale pass plus Core Image sharpen; super-resolution supersample denoise with strength; Vision face
+tiled processing; unblur is noise reduction, the super-resolution pass at 1x and Core Image sharpen; super-resolution supersample denoise with strength; Vision face
 crops plus super-resolution (no generative face model); DDColor colorize on the full-resolution L channel; classical
 restore (scratch/dust, fade, de-yellow); auto fix; compare slider with synced zoom and hold-for-original; batch with
 per-item progress and cancel, one ad per batch; JPG/PNG/HEIC, size options, quality slider, EXIF keep/strip including GPS;
@@ -108,22 +108,45 @@ the release build, remove its AI claim before submitting.
 Welcome to Clarivo. Upscale photos 2x, 4x or 8x, unblur, remove noise, sharpen portraits, colorize black-and-white photos and restore old prints, all on your device. Free, with no account.
 ```
 
-## App Review notes (1835 of 4000)
+## App Review notes (2935 of 4000)
 
 ```
-Clarivo enhances photos on the device: AI upscale (2x, 4x, 8x), unblur, denoise, portrait sharpening, colorize, old-photo restore and auto fix. There is no account, no login and no demo credentials. Everything works on first launch and offline (the AI models are bundled in the app; nothing is downloaded or uploaded).
+Clarivo enhances photos on the device with bundled Core ML models and image filters. No account, login, in-app purchase or demo credentials. Photos are never uploaded.
 
-How to test:
-1. Launch the app and answer the privacy (consent) and tracking prompts either way.
-2. On Home, tap "Try a sample" and pick one of the built-in sample photos (for example "Small building photo" for Upscale, "Shaken street sign" for Unblur, "Street scene, 1864" for Restore and Colorize), or choose any photo from your library with the photo picker.
-3. Choose a tool and tap the action button. A progress bar shows the work; the result appears with a before/after slider (drag it, pinch to zoom).
-4. Tap Save to Photos, Save to Files or Share. A prompt offers a short rewarded video ad (Google AdMob); after it, the save goes through. If no ad is available, saving still works for free. Within 2 minutes after an ad, further saves do not show another ad.
+FIRST LAUNCH
+Welcome screen > Get started. After it, Google's consent form appears only where required, then the tracking prompt (only if consent allows ads). Either answer works.
 
-Ads: one AdMob banner on the Home screen only, and the rewarded ad before saving or sharing (the result is always shown before the ad). There are no in-app purchases. The Google UMP consent form and the App Tracking Transparency prompt are shown on first launch; ads still work (non-personalised) if tracking is declined.
+HOME
+- Choose photos (Apple's picker): one photo opens the editor, 2 to 30 open Batch.
+- Import from Files: the same, from Files.
+- Drag and drop images from another app onto Home (iPad, or iOS versions that allow it).
+- Try a sample: six built-in photos, each opens with a matching tool on.
+- Recent: appears filled after a save or share from the editor or Batch, kept 7 days. Open one to Save to Photos, Share, Enhance again or Delete from Recent.
+- Gear: Settings.
 
-Permissions: only "add to photo library" when saving. Opening photos uses PHPicker, which needs no permission.
+EDITOR
+Pick a tool, then use its switch: Upscale (2x, 4x, 8x), Unblur, Remove noise (Light or AI, strength), Portrait (acts only on faces found), Colorize, Restore old photo, Auto fix, Sharpen. Several can be on together.
+Compare: drag the divider, pinch to zoom, drag to move when zoomed, double tap to zoom in and out, touch and hold to see the original (VoiceOver: "Show original" action). Cancel appears while processing. Close asks first if tools are on. Export opens the export screen.
 
-Privacy: photos are processed on the device with Core ML and are never uploaded. The sample photos are licensed from Pexels (Pexels License) and The Metropolitan Museum of Art Open Access (CC0); four samples are deliberately degraded copies made by us to demonstrate the tools.
+EXPORT
+Format JPG, PNG or HEIC (only formats the device can write). Size 1x, 2x, 4x, 8x or custom, limited to 8192 px and 48 MP with a notice. Quality slider for JPG and HEIC. Switch to keep or remove camera details and location. Then Save to Photos, Share or Save to Files.
+
+BATCH (choose 2 or more photos)
+Pick a preset: Auto enhance, Unblur and sharpen, Old photo, Upscale 2x, Upscale 4x, Low light. Remove a photo with its x (when more than two). Continue to export.
+
+SETTINGS
+Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.
+
+ADS
+One banner at the end of Home, only once loaded. Save to Photos, Share and Save to Files (export screen and Recent): if a rewarded ad is ready, an alert offers "Watch ad" or "Not now"; the action runs after the ad. If no ad is available (offline, no fill), it simply runs. One watched ad covers further saves for 2 minutes, and a whole batch. If an ad is closed early, the app waits up to 6 seconds for the next one.
+
+RATING PROMPT
+Apple's requestReview only, never from a button: after a successful save or share, from the 3rd one on, with 2 days since install or 3 sessions, not within 60 seconds of an ad, once per version and at least 120 days apart. Apple decides whether it shows.
+
+PERMISSIONS
+Add to Photos (when saving) and tracking. Opening photos needs none.
+
+Sample photos: Pexels License and The Met Open Access (CC0). Four are copies we degraded to demonstrate the tools.
 
 Contact: support@ecomswiftllc.com
 ```

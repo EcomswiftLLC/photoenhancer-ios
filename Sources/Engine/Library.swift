@@ -22,7 +22,14 @@ enum SampleLibrary {
         var credit: String?
         /// What the sample shows off, an `EnhanceOperation` case name such as "upscale" or "restoreOld".
         var tool: String?
-        var blurb: String?
+    }
+
+    /// The welcome screen's photo.
+    static let welcomePhoto = "portrait-woman"
+
+    /// The samples Home shows, in samples.json order: every bundled sample except the welcome photo.
+    static func galleryNames(bundle: Bundle = .main) -> [String] {
+        catalog(bundle: bundle).map(\.name).filter { $0 != welcomePhoto && url(named: $0, bundle: bundle) != nil }
     }
 
     static func catalog(bundle: Bundle = .main) -> [Entry] {
@@ -37,8 +44,7 @@ enum SampleLibrary {
                 let name = ((file as NSString).lastPathComponent as NSString).deletingPathExtension
                 return Entry(name: name, title: (item["title"] as? String) ?? titleFromName(name),
                              credit: item["credit"] as? String,
-                             tool: (item["suggestedTool"] as? String) ?? (item["tool"] as? String),
-                             blurb: item["blurb"] as? String)
+                             tool: item["suggestedTool"] as? String)
             }
         }
         return []

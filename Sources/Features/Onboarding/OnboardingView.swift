@@ -3,7 +3,6 @@ import SwiftUI
 /// Three short, honest cards, then Home. Scrolls on short screens so the button is always reachable.
 struct OnboardingView: View {
     @EnvironmentObject private var appState: AppState
-    @State private var page = 0
     @State private var heroImage: UIImage?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -20,7 +19,7 @@ struct OnboardingView: View {
         Card(id: 1, symbol: symbolCompat("photo.badge.checkmark", else: "checkmark.rectangle"), title: "Bring old photos back",
              text: "Remove dust and scratches, lift faded tones and add natural-looking colour. Colours are an estimate."),
         Card(id: 2, symbol: "lock.shield", title: "Photos never leave your device",
-             text: "Your photos are processed on your device and never uploaded. Clarivo is free, with ads."),
+             text: "Your photos are processed on your device and never uploaded."),
     ]
 
     var body: some View {
@@ -51,9 +50,7 @@ struct OnboardingView: View {
         .cvScreen()
         .task {
             heroImage = await Task.detached(priority: .utility) { () -> UIImage? in
-                let names = SampleLibrary.availableNames()
-                let name = names.first(where: { $0.hasPrefix("portrait-woman") && !$0.contains("lowres") }) ?? names.first
-                return name.flatMap { SampleLibrary.image(named: $0, maxPixel: 1200) }.map { UIImage(cgImage: $0) }
+                SampleLibrary.image(named: SampleLibrary.welcomePhoto, maxPixel: 1200).map { UIImage(cgImage: $0) }
             }.value
         }
     }
@@ -101,7 +98,16 @@ struct OnboardingView: View {
                 Text("Get started")
             }
             .buttonStyle(.cvPrimaryWide)
-            .padding(.vertical, CV.Space.l)
+            .padding(.top, CV.Space.l)
+            Text("Clarivo is free, with ads. " + AdDisclosure.export)
+                .font(CV.Font.caption)
+                .foregroundStyle(CV.Palette.mist)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, CV.Space.s)
+                .padding(.bottom, CV.Space.l)
+                .accessibilityIdentifier("onboarding.adNote")
         }
     }
 

@@ -75,6 +75,7 @@ enum MemoryGuard {
         bytes < Int(Double(availableBytes) * 0.85)
     }
 
+    #if DEBUG
     /// Physical footprint of this process (what iOS uses to decide when to close an app), in bytes.
     static func physicalFootprint() -> UInt64 {
         var info = task_vm_info_data_t()
@@ -86,4 +87,5 @@ enum MemoryGuard {
         }
         return result == KERN_SUCCESS ? info.phys_footprint : 0
     }
+    #endif
 }

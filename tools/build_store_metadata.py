@@ -104,7 +104,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | What's New (1.0) | see below | {n('whats-new')} |
 | Primary category | Photo & Video | |
 | Secondary category | Graphics & Design | |
-| Price | Free with ads (AdMob banner on Home + rewarded ad before save/share, free when no ad is available), no IAP | |
+| Price | Free with ads (AdMob banner on Home + rewarded ad before save/share when one is available), no IAP | |
 | Bundle id | com.ecomswift.photoenhancer | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | {BASE}support/ | |
@@ -137,7 +137,7 @@ the heavy-blur limit and the ad model are stated plainly; no star or review clai
 
 Facts behind the wording (re-verify against the shipped build before every submission and edit the copy if a feature was
 cut or renamed): 2x/4x/8x, 8x capped at 8192 px long side and 48 MP with a notice (docs/ARCHITECTURE.md feature 1);
-tiled processing; NAFNet deblur plus Core Image sharpen; super-resolution supersample denoise with strength; Vision face
+tiled processing; unblur is noise reduction, the super-resolution pass at 1x and Core Image sharpen; super-resolution supersample denoise with strength; Vision face
 crops plus super-resolution (no generative face model); DDColor colorize on the full-resolution L channel; classical
 restore (scratch/dust, fade, de-yellow); auto fix; compare slider with synced zoom and hold-for-original; batch with
 per-item progress and cancel, one ad per batch; JPG/PNG/HEIC, size options, quality slider, EXIF keep/strip including GPS;

@@ -55,9 +55,7 @@ struct CVButtonStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == CVButtonStyle {
-    static var cvPrimary: CVButtonStyle { CVButtonStyle(kind: .primary) }
     static var cvPrimaryWide: CVButtonStyle { CVButtonStyle(kind: .primary, fullWidth: true) }
-    static var cvSecondary: CVButtonStyle { CVButtonStyle(kind: .secondary) }
     static var cvSecondaryWide: CVButtonStyle { CVButtonStyle(kind: .secondary, fullWidth: true) }
     static var cvQuiet: CVButtonStyle { CVButtonStyle(kind: .quiet) }
 }
@@ -86,7 +84,6 @@ struct CVChip: View {
     let title: String
     var systemImage: String? = nil
     var selected: Bool
-    var enabled: Bool = true
     var action: () -> Void
 
     var body: some View {
@@ -103,8 +100,6 @@ struct CVChip: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .disabled(!enabled)
-        .opacity(enabled ? 1 : 0.4)
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

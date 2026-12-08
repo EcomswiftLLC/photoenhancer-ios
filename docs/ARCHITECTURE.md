@@ -8,7 +8,7 @@ Shell copied from Lumotion (Sources/Ads, Sources/Theme, workflows, tools/ci_sign
 
 ## Features (each must really work)
 1. **Enhance (AI upscale)** 2x / 4x / 8x. 2x and 4x: Real-ESRGAN `realesr-general-x4v3` (BSD-3), 4x native, 2x = 4x pass then high-quality downscale to 2x. 8x = two tiled passes (4x then 2x-downscaled-pass i.e. 4x + 2x) with a HARD cap: output long side <= 8192 px and <= 48 MP, input is first reduced if needed; the UI says when the cap applied. Tiled (256 px tiles, 16 px overlap, feathered blend), run on the Neural Engine/GPU (`MLModelConfiguration.computeUnits = .all`), process tiles sequentially, release buffers per tile (memory-safe).
-2. **Unblur** (motion blur / camera shake): NAFNet (MIT) deblur model, tiled. Plus classical **Sharpen** (Core Image luminance sharpen / unsharp) with a strength slider for mild softness. Honest copy: it reduces blur, it cannot recover detail that was never captured.
+2. **Unblur**: light noise reduction, the super-resolution model at 1x and classical sharpening. No deblur model ships (a deblur model was evaluated and rejected, see below). Plus classical **Sharpen** (Core Image luminance sharpen / unsharp) with a strength slider for mild softness.
 3. **Denoise**: realesr-general-x4v3 (the `wdn` weight interpolation is NOT used in v1) - denoise = run the SR model at 4x then downscale back to 1x (supersample denoise), strength blends with the original. Also Core Image noise reduction as the light option.
 4. **Portrait enhance** (licence-safe "face restore"): Vision face rectangles -> run SR on padded face crops, feathered-mask blend back. NOT a generative face model (GFPGAN / CodeFormer are not used: dataset/licence issues). Copy must not say "face reconstruction".
 5. **Colorize** black-and-white photos: DDColor tiny (Apache-2.0), 512x512 model gives `ab`; combine with the original full-res L channel in Lab. Detect already-colour photos (saturation test) and warn.
@@ -24,11 +24,10 @@ Shell copied from Lumotion (Sources/Ads, Sources/Theme, workflows, tools/ci_sign
 ## Engine contract (Sources/Engine) - pure Swift, unit tested, no UI
 ```
 enum EnhanceOperation { case upscale(factor: Int), unblur, denoise(strength: Float), portrait, colorize, restoreOld, autoFix(strength: Float), sharpen(strength: Float) }
-struct EnhanceJob { source: URL/CGImage; operations: [EnhanceOperation]; ... }
 protocol ModelProviding { func model(_ kind: ModelKind) async throws -> MLModel? }   // nil => model not bundled
-enum ModelKind { case superResolution, deblur, colorize }
+enum ModelKind { case superResolution, colorize }
 ```
-When a model file is not present in the bundle (e.g. a CI build before the models release exists) every operation that needs it must fail gracefully (`EnhanceError.modelUnavailable`) and the UI hides/disables it; classical operations keep working. Memory guard: never hold more than one full-resolution RGBA buffer plus one output buffer plus the current tile; use `CGImageSource` thumbnails/downsampling for previews; respect `UIApplication.didReceiveMemoryWarningNotification` (cancel gracefully with message).
+When a model file is not present in the bundle (e.g. a CI build before the models release exists) every operation that needs it must fail gracefully (`EnhanceError.modelUnavailable`) and the screen shows the error; classical operations keep working. Memory guard: never hold more than one full-resolution RGBA buffer plus one output buffer plus the current tile; use `CGImageSource` thumbnails/downsampling for previews; respect `UIApplication.didReceiveMemoryWarningNotification` (cancel gracefully with message).
 Preview = run the operation on a downscaled working copy for the compare slider; Export = full resolution. Tests must include tiling seam test (identity tile function reproduces the input), cap logic, EXIF strip/keep, format writers, review-prompt rule, rewarded policy, ad id guards.
 
 ## Models (Core ML, fp16) - conversion pipeline in `models/` + workflow `.github/workflows/models.yml`
@@ -36,7 +35,6 @@ All licences permissive; weights downloaded in CI from official upstream release
 | file in app bundle (`Models/*.mlmodelc` after Xcode compiles `.mlpackage`) | source | licence | in -> out |
 |---|---|---|---|
 | `ESRGANGeneral.mlpackage` | xinntao Real-ESRGAN `realesr-general-x4v3.pth` (SRVGGNetCompact) | BSD-3-Clause | ImageType RGB 256x256 (`image`) -> ImageType RGB 1024x1024 (`result`) |
-| `NAFNetDeblur.mlpackage` | megvii NAFNet GoPro width32 (or best available permissively hosted deblur weights) | MIT | ImageType RGB 256x256 -> ImageType RGB 256x256 |
 | `DDColorTiny.mlpackage` | piddnad DDColor `ddcolor_paper_tiny` | Apache-2.0 | ImageType RGB(gray replicated) 512x512 -> MLMultiArray `ab` (1,2,512,512) |
 The MODELS agent publishes the converted, zipped mlpackages as assets of GitHub release **models-v1** on this repo plus `models-manifest.json` (name, sha256, size, licence, source URL, input/output specs, measured quality notes). ios.yml / release.yml download them with `gh release download models-v1` into `Models/` before `xcodegen generate` (project.yml includes `Models` as a folder resource when present). If the exact input/output spec above changes, the MODELS agent updates this table and `models-manifest.json`; the APP agent reads the manifest. Total bundled models must stay under ~100 MB (quantise to 8 bit weights if needed and show before/after quality proof).
 

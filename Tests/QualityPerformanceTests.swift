@@ -31,6 +31,14 @@ final class QualityPerformanceTests: XCTestCase {
         Case(name: "autofix-sharpen", sample: "lake-autumn", operations: [.autoFix(strength: 0.8), .sharpen(strength: 0.4)], maxInput: 2400),
     ]
 
+    /// A bundled sample, or one of the colour originals kept in Tests/Fixtures (not part of the app).
+    private static func photo(_ name: String) -> PhotoAsset? {
+        if let bundled = PhotoAsset.sample(named: name) { return bundled }
+        let url = Repo.root.appendingPathComponent("Tests/Fixtures/\(name).jpg")
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        return PhotoAsset.from(data: data, title: name)
+    }
+
     private var outputFolder: URL { Repo.root.appendingPathComponent("build/quality", isDirectory: true) }
 
     func testRunEveryModelOnTheSamples() async throws {
@@ -47,13 +55,13 @@ final class QualityPerformanceTests: XCTestCase {
         var rows: [[String: Any]] = []
         for item in Self.cases {
             var row: [String: Any] = ["case": item.name, "sample": item.sample, "operations": item.operations.map { "\($0)" }]
-            guard let asset = PhotoAsset.sample(named: item.sample), let input = asset.decode(maxPixel: item.maxInput) else {
+            guard let asset = Self.photo(item.sample), let input = asset.decode(maxPixel: item.maxInput) else {
                 row["status"] = "sample missing"
                 rows.append(row)
                 continue
             }
             row["input"] = "\(input.width)x\(input.height)"
-            guard item.operations.allSatisfy({ enhancer.isAvailable($0) }) else {
+            guard item.operations.compactMap(\.requiredModel).allSatisfy({ provider.isAvailable($0) }) else {
                 row["status"] = "model not bundled"
                 rows.append(row)
                 continue
@@ -114,7 +122,7 @@ final class QualityPerformanceTests: XCTestCase {
         var rows: [[String: Any]] = []
         // Control: colour photos and the other sample prints through the same path, cpuOnly.
         for sample in ["portrait-man", "lake-autumn", "tabby-cat", "portrait-woman", "historic-building"] {
-            guard let asset = PhotoAsset.sample(named: sample), let image = asset.decode(maxPixel: 1200),
+            guard let asset = Self.photo(sample), let image = asset.decode(maxPixel: 1200),
                   let rgba = RGBAImage(cgImage: image) else { continue }
             let provider = BundleModelProvider(bundle: .main)
             provider.computeUnits = .cpuOnly

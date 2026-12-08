@@ -18,8 +18,6 @@ enum CV {
         static let pearl = Color(hex: 0xEEF5F7)
         /// Secondary text, 8.7:1 on ink, 6.9:1 on raised.
         static let mist = Color(hex: 0x9DB3BF)
-        /// Tertiary text: large text or icons only.
-        static let faint = Color(hex: 0x6B8494)
         /// The accent: primary button, selected state, progress, links (12.8:1 on ink).
         static let glacier = Color(hex: 0x7FE6D7)
         static let glacierDeep = Color(hex: 0x47C9BA)
@@ -38,7 +36,6 @@ enum CV {
         static let m: CGFloat = 16
         static let l: CGFloat = 24
         static let xl: CGFloat = 32
-        static let xxl: CGFloat = 48
     }
 
     enum Radius {

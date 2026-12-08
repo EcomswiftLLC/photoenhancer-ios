@@ -82,10 +82,10 @@ enum StoreScreens {
         let picks: [(String, [EnhanceOperation])] = [
             ("old-street-1864", [.restoreOld(strength: 0.7)]),
             ("tabby-cat-noisy", [.denoiseLight(strength: 0.8), .autoFix(strength: 0.6)]),
-            ("lake-autumn", [.autoFix(strength: 0.8)]),
-            ("kingfisher", [.sharpen(strength: 0.4), .autoFix(strength: 0.5)]),
+            ("portrait-woman", [.autoFix(strength: 0.8)]),
+            ("historic-building-lowres", [.sharpen(strength: 0.4), .autoFix(strength: 0.5)]),
             ("old-portrait-1859", [.restoreOld(strength: 0.6)]),
-            ("portrait-man", [.autoFix(strength: 0.7)]),
+            ("street-sign-motion-blur", [.sharpen(strength: 0.5)]),
         ]
         for (name, ops) in picks {
             guard let asset = PhotoAsset.sample(named: name) else { continue }

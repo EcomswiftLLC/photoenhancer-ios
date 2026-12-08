@@ -9,13 +9,18 @@ struct CompareView: View {
     /// 0...1 from the left edge.
     @Binding var divider: Double
     var showsLabels: Bool = true
+    #if DEBUG
+    /// Store captures open the comparison already zoomed.
     var initialZoom: CGFloat = 1
+    #endif
 
     @State private var zoom: CGFloat = 1
     @State private var pinchStart: CGFloat?
     @State private var offset: CGSize = .zero
     @State private var panStart: CGSize?
+    #if DEBUG
     @State private var didApplyInitialZoom = false
+    #endif
     @GestureState private var holdingGesture = false
     /// VoiceOver and keyboard alternative to touch and hold.
     @State private var showingOriginal = false
@@ -69,12 +74,14 @@ struct CompareView: View {
             .simultaneousGesture(pinchGesture(bounds: bounds, fit: fit))
             .simultaneousGesture(holdGesture)
             .onTapGesture(count: 2) { toggleZoom(bounds: bounds, fit: fit) }
+            #if DEBUG
             .onAppear {
                 if !didApplyInitialZoom && initialZoom > 1 {
                     didApplyInitialZoom = true
                     zoom = initialZoom
                 }
             }
+            #endif
         }
         .clipped()
         .accessibilityElement(children: .ignore)

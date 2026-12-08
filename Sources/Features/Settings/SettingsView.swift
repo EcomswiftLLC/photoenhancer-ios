@@ -1,9 +1,7 @@
 import SwiftUI
-import StoreKit
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.openURL) private var openURL
     @ObservedObject private var ads = AdsManager.shared
     @State private var confirmingClear = false
@@ -28,7 +26,8 @@ struct SettingsView: View {
                             confirmingClear = true
                         }
                         .disabled(recentCount == 0)
-                        Text("Ads are shown by Google AdMob; your photos are never shared with them. Recent results stay on this device and are removed after 7 days.")
+                        Text("Ads are shown by Google AdMob and can appear on Home. " + AdDisclosure.export
+                             + " Your photos are never shared with advertisers. Recent results stay on this device and are removed after 7 days.")
                             .font(CV.Font.caption)
                             .foregroundStyle(CV.Palette.mist)
                             .fixedSize(horizontal: false, vertical: true)
@@ -80,13 +79,9 @@ struct SettingsView: View {
         .preferredColorScheme(.dark)
     }
 
-    /// Opens the App Store review page once the app has an App Store id, otherwise Apple's rating prompt.
+    /// Opens the App Store's write-a-review page.
     private func rate() {
-        if let url = AppInfo.writeReviewURL() {
-            openURL(url)
-        } else {
-            requestReview()
-        }
+        if let url = AppInfo.writeReviewURL() { openURL(url) }
     }
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {

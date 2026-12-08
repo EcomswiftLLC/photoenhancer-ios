@@ -7,7 +7,6 @@ struct ExportView: View {
     @StateObject private var model: ExportModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.requestReview) private var requestReview
-    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var divider: Double = 0.5
     @FocusState private var customFocused: Bool
 
@@ -122,8 +121,7 @@ struct ExportView: View {
                 CVChipFlow {
                     ForEach([1, 2, 4, 8], id: \.self) { factor in
                         let size = ExportSize.factor(factor)
-                        CVChip(title: size.title, selected: model.options.size == size,
-                               enabled: factor == 1 || model.upscaleAvailable) { model.selectSize(size) }
+                        CVChip(title: size.title, selected: model.options.size == size) { model.selectSize(size) }
                             .accessibilityLabel(Text(factor == 1 ? "Original size" : "Upscale \(factor) times"))
                     }
                     CVChip(title: "Custom", selected: isCustom) { model.selectSize(.custom(model.customLongSide)) }
@@ -145,11 +143,6 @@ struct ExportView: View {
                             .accessibilityLabel(Text("Long side in pixels"))
                         Text("px").font(CV.Font.callout).foregroundStyle(CV.Palette.mist)
                     }
-                }
-                if !model.upscaleAvailable {
-                    Label("2×, 4× and 8× need the upscale model, which is not in this build.", systemImage: "lock")
-                        .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
                 let summary = model.sizeSummary
                 Text(summary.text).font(CV.Font.readout).foregroundStyle(CV.Palette.pearl)
@@ -203,31 +196,25 @@ struct ExportView: View {
     private var actions: some View {
         VStack(alignment: .leading, spacing: CV.Space.s) {
             status
-            if let reason = model.blockedReason {
-                Label(reason, systemImage: "lock")
-                    .font(CV.Font.caption).foregroundStyle(CV.Palette.warning)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             Button {
                 model.perform(.photos)
             } label: {
                 Label(model.isBatch ? "Save all to Photos" : "Save to Photos", systemImage: "photo.on.rectangle")
             }
             .buttonStyle(.cvPrimaryWide)
-            .disabled(model.isBusy || model.blockedReason != nil)
+            .disabled(model.isBusy)
 
             // Side by side when both labels fit on one line, otherwise stacked (narrow panels, large text).
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: CV.Space.s) { secondaryActions }
                 VStack(spacing: CV.Space.s) { secondaryActions }
             }
-            .disabled(model.isBusy || model.blockedReason != nil)
+            .disabled(model.isBusy)
 
-            Text(model.isBatch
-                 ? "Clarivo is free. Saving or sharing may show one short ad first, once for the whole batch."
-                 : "Clarivo is free. Saving or sharing may show one short ad first.")
+            Text(AdDisclosure.export)
                 .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("export.adNote")
             Label("Your photos are processed on your device and never uploaded.", systemImage: "lock.shield")
                 .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
                 .fixedSize(horizontal: false, vertical: true)

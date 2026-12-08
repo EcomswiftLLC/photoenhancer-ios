@@ -6,9 +6,9 @@ AI UPSCALE 2x, 4x AND 8x
 - Large photos are processed in tiles, so even big files stay smooth on your device
 
 UNBLUR AND SHARPEN
-- Unblur reduces mild blur and camera shake with an on-device AI pass plus sharpening
+- Unblur firms up photos with slight softness or shake: noise cleanup, an on-device AI pass and sharpening
 - Sharpen with a strength slider for photos that are only a little soft
-- Honest note: heavy blur can improve, but detail that the camera never captured cannot be brought back
+- Honest note: Unblur cannot undo heavy blur or bring back detail that the camera never captured
 
 REMOVE NOISE
 - Clean up grain from low light and high ISO, with a strength slider that blends with the original
@@ -40,7 +40,7 @@ PRIVATE BY DESIGN
 Every photo is processed on your device. Clarivo never uploads your photos, has no account and needs no photo library access to open a photo: you choose each photo in Apple's picker. It only asks for permission to add photos when you save.
 
 FREE, WITH ADS
-Clarivo is free. It shows a small banner on the home screen and a short video ad before you save or share a result; you always see your finished photo first. A whole batch needs one ad. If no ad is available, you can save for free. Ads are shown by Google AdMob; your photos are never shared with them.
+Clarivo is free. It shows a small banner on the home screen, and saving or sharing may ask you to watch a short ad first, when one is available. You see the result before you save it, and a whole batch needs only one ad. Ads are shown by Google AdMob; your photos are never shared with them.
 
 Works on iPhone and iPad with iOS 16 or later.
 

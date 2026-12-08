@@ -145,8 +145,4 @@ enum CVFormat {
         let mp = size.megapixels
         return mp >= 10 ? String(format: "%.0f MP", mp) : String(format: "%.1f MP", mp)
     }
-
-    static func seconds(_ value: Double) -> String {
-        value < 60 ? "\(Int(value.rounded())) s" : "\(Int(value / 60)) min \(Int(value.truncatingRemainder(dividingBy: 60))) s"
-    }
 }

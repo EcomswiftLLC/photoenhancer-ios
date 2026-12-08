@@ -64,7 +64,9 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - Tests
+      - path: Tests
+        excludes:
+          - "Fixtures"
     dependencies:
       - target: Clarivo
     settings:

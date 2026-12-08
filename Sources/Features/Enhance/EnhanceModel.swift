@@ -74,10 +74,6 @@ struct ToolSettings: Equatable {
             }
             return s
         }
-
-        var requiredModels: Set<ModelKind> {
-            Set(settings.recipe.compactMap(\.requiredModel))
-        }
     }
 }
 
@@ -118,14 +114,6 @@ final class EnhanceModel: ObservableObject {
         if let initial { settings = initial }
     }
 
-    func isAvailable(_ tool: ToolKind) -> Bool { enhancer.isAvailable(tool) }
-
-    var unavailableNote: String? {
-        let missing = ToolKind.allCases.filter { !isAvailable($0) }
-        guard !missing.isEmpty else { return nil }
-        return "\(missing.map(\.title).joined(separator: ", ")) need AI models that are not in this build."
-    }
-
     /// Loads the working copy and shows the photo. Call once when the screen appears.
     func load() async {
         guard base == nil else { return }
@@ -141,28 +129,13 @@ final class EnhanceModel: ObservableObject {
         if !settings.enabled.isEmpty { run() }
     }
 
-    func toggle(_ tool: ToolKind) {
-        guard isAvailable(tool) else {
-            if let model = tool.requiredModel { errorMessage = EnhanceError.modelUnavailable(model).message }
-            return
-        }
-        if settings.enabled.contains(tool) { settings.enabled.remove(tool) } else { settings.enabled.insert(tool) }
-        run()
-    }
-
     func setEnabled(_ tool: ToolKind, _ on: Bool) {
-        guard isAvailable(tool) || !on else { return }
         if on { settings.enabled.insert(tool) } else { settings.enabled.remove(tool) }
         run()
     }
 
     /// Re-runs after a control changed (sliders call this when the finger lifts).
     func settingsChanged() {
-        run()
-    }
-
-    func reset() {
-        settings.enabled = []
         run()
     }
 

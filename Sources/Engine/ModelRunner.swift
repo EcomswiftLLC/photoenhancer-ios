@@ -4,8 +4,8 @@ import CoreVideo
 import CoreImage
 import CoreGraphics
 
-/// Loads the compiled Core ML models that ship in the app bundle. A model that is not bundled (for example a CI build
-/// made before the models release existed) is reported as unavailable; nothing crashes.
+/// Loads the compiled Core ML models that ship in the app bundle. A model that is not bundled (for example a build
+/// made without the model files) is reported as unavailable; nothing crashes.
 final class BundleModelProvider: ModelProviding, @unchecked Sendable {
     static let shared = BundleModelProvider()
 
@@ -51,13 +51,13 @@ final class BundleModelProvider: ModelProviding, @unchecked Sendable {
     }
 }
 
-/// What a model takes and gives, read from the model itself so a changed spec in models-manifest.json needs no code change.
+/// What a model takes and gives, read from the model itself.
 struct ModelSpec: Equatable {
     var inputName: String
     var inputWidth: Int
     var inputHeight: Int
     var outputName: String
-    /// Output side over input side for image outputs (4 for the super-resolution model, 1 for deblur).
+    /// True when the output is an image rather than a multi-array.
     var outputIsImage: Bool
 
     init(inputName: String, inputWidth: Int, inputHeight: Int, outputName: String, outputIsImage: Bool) {

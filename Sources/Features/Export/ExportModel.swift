@@ -71,8 +71,6 @@ final class ExportModel: ObservableObject {
     var isBatch: Bool { assets.count > 1 }
     var isBusy: Bool { phase == .rendering }
 
-    var upscaleAvailable: Bool { enhancer.isAvailable(.upscale) }
-
     var availableFormats: [ImageFormat] { ImageFormat.allCases.filter(\.isSupported) }
 
     /// The size the full-resolution work starts from (at most 8,192 px and 48 MP).
@@ -112,26 +110,11 @@ final class ExportModel: ObservableObject {
         return (isBatch ? "First photo: \(text)" : text, expected.capped)
     }
 
-    /// Why an option cannot be used right now, or nil.
-    var blockedReason: String? {
-        if options.size.needsUpscaleModel && !upscaleAvailable {
-            return EnhanceError.modelUnavailable(.superResolution).message
-        }
-        for op in recipe where !enhancer.isAvailable(op) {
-            if let kind = op.requiredModel { return EnhanceError.modelUnavailable(kind).message }
-        }
-        if case .custom(let long) = options.size, !upscaleAvailable,
-           let first = assets.first, long > Self.workingSize(first).longSide {
-            return "Sizes larger than the original need the upscale model, which is not in this build."
-        }
-        return nil
-    }
-
     // MARK: Running
 
     func perform(_ action: Action) {
         customChanged()
-        guard !isBusy, blockedReason == nil else { return }
+        guard !isBusy else { return }
         if action == .photos {
             generation += 1
             let id = generation
@@ -163,10 +146,6 @@ final class ExportModel: ObservableObject {
         progress = 0
         RewardedGate.shared.exportEnded()
         ReviewPromptTracker.shared.recordExport(.cancelled, adOrShareSheetOnScreen: false)
-    }
-
-    func clearStatus() {
-        if phase != .rendering { phase = .idle }
     }
 
     private func start(_ action: Action) {
