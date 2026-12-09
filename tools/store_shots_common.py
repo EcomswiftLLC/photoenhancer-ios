@@ -33,7 +33,7 @@ FROST = (207, 247, 241)
 SLIDES = [
     ("enhance-result", ["Sharper, larger", "photos in a tap."], "AI upscale 2x, 4x or 8x, right on your device."),
     ("compare", ["See every", "detail change."], "Drag to compare. Pinch to zoom both sides."),
-    ("unblur", ["Reduce blur", "and shake."], "Unblur and Sharpen for soft or shaky shots."),
+    ("unblur", ["Firm up", "soft shots."], "Unblur and Sharpen. Heavy blur cannot be undone."),
     ("restore", ["Bring back", "faded prints."], "Reduce scratches, dust, fading and yellowing."),
     ("colorize", ["Add colour to", "black and white."], "An estimated colour, full resolution kept."),
     ("portrait", ["Clearer faces,", "never new ones."], "Sharpens the faces it finds and blends them back."),

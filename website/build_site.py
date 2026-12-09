@@ -235,7 +235,7 @@ def build_index(pairs):
     <div class="wrap">
       <div>
         <h1 id="h1">Sharper, cleaner, larger photos.</h1>
-        <p class="lede">Clarivo upscales photos 2x, 4x or 8x, reduces blur and noise, sharpens portraits, colorizes black-and-white photos and restores faded prints. All of it runs on your iPhone or iPad.</p>
+        <p class="lede">Clarivo upscales photos 2x, 4x or 8x, firms up slightly soft photos, reduces noise, sharpens portraits, colorizes black-and-white photos and restores faded prints. All of it runs on your iPhone or iPad.</p>
         <p class="privacy-line">{LOCK}<span>Your photos are processed on your device and never uploaded.</span></p>
         <p class="status">Not on the App Store yet</p>
         <p class="small hero-note">There is no download link yet. See <a href="how-it-works/">how it works</a>, or ask a question on the <a href="support/">support page</a>.</p>

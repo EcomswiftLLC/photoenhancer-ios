@@ -13,7 +13,7 @@ By downloading or using Clarivo you agree to these terms. If you do not agree, d
 
 ## 1. What Clarivo is
 
-Clarivo is an app for iPhone and iPad that enhances photos on your device. It can upscale photos 2x, 4x or 8x, reduce blur and camera shake, sharpen, reduce noise, sharpen faces in portraits, add colour to black-and-white photos, reduce scratches, dust and fading in old photos, and balance light and colour. You can compare the result with the original, process several photos at once, and export JPG, PNG or HEIC files.
+Clarivo is an app for iPhone and iPad that enhances photos on your device. It can upscale photos 2x, 4x or 8x, firm up slightly soft or shaken photos, sharpen, reduce noise, sharpen faces in portraits, add colour to black-and-white photos, reduce scratches, dust and fading in old photos, and balance light and colour. You can compare the result with the original, process several photos at once, and export JPG, PNG or HEIC files.
 
 ## 2. Licence
 

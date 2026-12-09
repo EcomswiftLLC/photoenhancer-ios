@@ -15,7 +15,7 @@ struct OnboardingView: View {
 
     static let cards = [
         Card(id: 0, symbol: "arrow.up.left.and.arrow.down.right", title: "Sharper, larger photos",
-             text: "Upscale up to 8×, reduce blur and noise, and sharpen in a few taps."),
+             text: "Upscale up to 8×, clean up noise, and sharpen in a few taps."),
         Card(id: 1, symbol: symbolCompat("photo.badge.checkmark", else: "checkmark.rectangle"), title: "Bring old photos back",
              text: "Remove dust and scratches, lift faded tones and add natural-looking colour. Colours are an estimate."),
         Card(id: 2, symbol: "lock.shield", title: "Photos never leave your device",
