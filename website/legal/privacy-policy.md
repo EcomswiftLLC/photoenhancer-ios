@@ -7,7 +7,7 @@
 **App:** Photo Enhancer HD: Clarivo ("Clarivo")
 **Company:** Ecom Swift LLC, 30 N Gould St #37906, Sheridan, WY 82801, United States
 **Contact:** support@ecomswiftllc.com
-**Last updated:** November 25, 2026
+**Last updated:** December 9, 2026
 
 This policy explains what Clarivo does with information. The short version: your photos are processed on your device and are never uploaded, and the only outside party that receives any data is the advertising service that pays for the app.
 
@@ -41,7 +41,7 @@ When you save or share a result, Clarivo gives the file to your photo library, t
 
 ## 4. Advertising (Google AdMob)
 
-Clarivo is free and supported by ads shown through Google AdMob, a service of Google LLC. The app shows a banner ad on the Home screen and, before you save or share a finished photo, offers one rewarded video ad. You always see your finished photo and the before/after comparison before any ad. There are no other ads, and no ad covers the photo you are working on.
+Clarivo is free and supported by ads shown through Google AdMob, a service of Google LLC. The app shows one banner ad at the end of the Home screen. There are no other ads, no ad covers the photo you are working on, and saving or sharing never depends on an ad.
 
 To show and measure ads, the Google Mobile Ads SDK in the app may collect and use, according to Google:
 
@@ -59,14 +59,10 @@ Some US state privacy laws treat advertising of this kind as "sharing" or "targe
 - **Consent form (EEA, UK and other regions where required).** On first launch a consent form from Google's User Messaging Platform may appear. You can accept, decline or manage your choices, and reopen it later in Settings, in the Privacy choices row.
 - **Tracking prompt.** After the consent step, iOS may ask whether Clarivo may track you across apps and websites owned by other companies (App Tracking Transparency). If you tap "Ask App Not to Track", the advertising identifier is not shared and ads will be less personalised. The app works the same either way.
 - **iOS settings.** You can change the tracking choice at any time in Settings > Privacy & Security > Tracking, and reset your advertising identifier there.
-- **Ads cannot be switched off inside the app**, because ads are how Clarivo is paid for. If ads cannot load for you (for example offline, or because of your consent choice), no banner appears and saving goes ahead without an ad.
+- **Ads cannot be switched off inside the app**, because ads are how Clarivo is paid for. If ads cannot load for you (for example offline, or because of your consent choice), no banner appears. Saving and sharing work the same either way.
 - **Report an ad.** If you see an ad that is offensive or misleading, write to support@ecomswiftllc.com with roughly when you saw it and what it showed. We block ad categories and advertisers through Google AdMob where we can.
 
-## 6. Rewarded video and saving
-
-Before you save or share a result, the app offers a short rewarded video. A whole batch needs one ad, and after an ad, further saves within 2 minutes do not show another one. If no ad is available, the save goes ahead without one. The app remembers that an ad was watched only on your device, for those 2 minutes. This record contains no personal information and is not sent anywhere.
-
-## 7. Deleting your data
+## 6. Deleting your data
 
 - Clarivo has no account. Deleting the app removes everything it stores, including recent results.
 - Inside the app you can clear recent results at any time.
@@ -74,27 +70,27 @@ Before you save or share a result, the app offers a short rewarded video. A whol
 - Your device backup (for example iCloud Backup) may contain a copy of the app's data according to your Apple settings.
 - We hold no personal data about you from your use of the app, so there is nothing on our side to delete. For advertising data held by Google, use Google's controls (https://myadcenter.google.com).
 
-## 8. Children
+## 7. Children
 
 Clarivo is a general photo tool and is not directed to children under 13 (or under 16 where that is the local age of digital consent). We do not knowingly collect personal information from children. If you believe a child has sent us personal information, write to support@ecomswiftllc.com and we will delete it.
 
-## 9. Your rights
+## 8. Your rights
 
 Depending on where you live (for example the EEA, the UK, California and other US states), you may have rights to access, correct, delete, port or restrict the use of personal information, to object to processing and to withdraw consent. Because we hold no personal information from your use of the app, there is usually nothing for us to provide, but you can write to support@ecomswiftllc.com about any request and we will respond within the time the law requires. For data held by Google, exercise your rights with Google. You can also complain to your local data protection authority.
 
-## 10. Security
+## 9. Security
 
 Your photos and recent results are protected by the security of your device and by iOS app storage protections. We recommend a device passcode. You are responsible for the files you export and share.
 
-## 11. International transfers
+## 10. International transfers
 
 Google and its partners may process advertising data in the United States and other countries. Where required, they rely on legal transfer mechanisms described in Google's policies.
 
-## 12. Changes to this policy
+## 11. Changes to this policy
 
 If we change how the app handles information, we will update this page and the "Last updated" date, and where a change is significant we will say so in the app's release notes.
 
-## 13. Contact
+## 12. Contact
 
 Ecom Swift LLC
 30 N Gould St #37906

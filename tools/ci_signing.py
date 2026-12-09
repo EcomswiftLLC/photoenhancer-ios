@@ -58,7 +58,7 @@ def create(work: Path) -> None:
     key, csr = work / "key.pem", work / "csr.pem"
     run("openssl", "genrsa", "-out", str(key), "2048")
     run("openssl", "req", "-new", "-key", str(key), "-out", str(csr),
-        "-subj", "/CN=Lumotion CI/O=Ecom Swift LLC/C=US")
+        "-subj", "/CN=Clarivo CI/O=Ecom Swift LLC/C=US")
 
     cert = call("POST", "/v1/certificates", {"data": {"type": "certificates", "attributes": {
         "certificateType": "DISTRIBUTION", "csrContent": csr.read_text()}}})["data"]
@@ -74,7 +74,7 @@ def create(work: Path) -> None:
     bundles = call("GET", "/v1/bundleIds?filter%5Bidentifier%5D=" + ident + "&limit=200")["data"]
     bundle_id = next(b["id"] for b in bundles if b["attributes"]["identifier"] == ident)
 
-    name = f"Lumotion CI {int(time.time())}"
+    name = f"Clarivo CI {int(time.time())}"
     profile = call("POST", "/v1/profiles", {"data": {
         "type": "profiles",
         "attributes": {"name": name, "profileType": "IOS_APP_STORE"},

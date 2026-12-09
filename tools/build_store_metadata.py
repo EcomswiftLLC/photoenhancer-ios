@@ -20,6 +20,10 @@ COMPETITORS = ["remini", "picwish", "fotor", "vivid", "myheritage", "deep nostal
 # Honest-copy rules (docs/DESIGN.md section 8). Clarivo really runs AI models, so "AI" is allowed; these are not.
 BANNED = ["best ", "#1", "number one", "award", "5-star", "five star", "guaranteed", "recover lost", "lost detail",
           "restore detail", "reconstruct", "face restoration", "perfect", "magic", "revolutionary", "like new"]
+PRICE_WORDS = ["free", "price", "cheap", "discount", "sale", "deal", "offer", "gratis", "trial"]
+OTHER_PLATFORMS = ["android", "google play", "play store", "windows phone", "huawei", "harmonyos"]
+AD_STEP_WORDS = ["rewarded", "reward", "watch a", "watch an", "short ad", "full-screen ad", "interstitial", "video ad",
+                 "later version", "future version", "coming soon"]
 STOP = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with"}
 
 BASE = "https://ecomswiftllc.github.io/clarivo/"
@@ -70,6 +74,16 @@ def check(t):
     for bad in BANNED:
         if bad in blob:
             errs.append(f"dishonest or unprovable wording: {bad.strip()}")
+    for k in ("name", "subtitle", "keywords", "promo", "whats-new"):
+        for w in PRICE_WORDS:
+            if re.search(rf"{w}", t[k].lower()):
+                errs.append(f"{k}: price word '{w}' (only the description may say the app is free)")
+    for p in OTHER_PLATFORMS:
+        if re.search(rf"{p}", blob):
+            errs.append(f"other mobile platform named: {p}")
+    for w in AD_STEP_WORDS:
+        if w in blob:
+            errs.append(f"ads are banner ads only, remove: {w}")
     if "never uploaded" not in t["description"]:
         errs.append("description must carry the privacy line (never uploaded)")
     return errs
@@ -104,7 +118,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | What's New (1.0) | see below | {n('whats-new')} |
 | Primary category | Photo & Video | |
 | Secondary category | Graphics & Design | |
-| Price | Free with ads (AdMob banner on Home + rewarded ad before save/share when one is available), no IAP | |
+| Price | Free with ads (one AdMob banner at the end of Home, banner ads only), no IAP | |
 | Bundle id | com.ecomswift.photoenhancer | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | {BASE}support/ | |
@@ -140,8 +154,8 @@ cut or renamed): 2x/4x/8x, 8x capped at 8192 px long side and 48 MP with a notic
 tiled processing; unblur is noise reduction, the super-resolution pass at 1x and Core Image sharpen; super-resolution supersample denoise with strength; Vision face
 crops plus super-resolution (no generative face model); DDColor colorize on the full-resolution L channel; classical
 restore (scratch/dust, fade, de-yellow); auto fix; compare slider with synced zoom and hold-for-original; batch with
-per-item progress and cancel, one ad per batch; JPG/PNG/HEIC, size options, quality slider, EXIF keep/strip including GPS;
-Photos/Files/Share, no watermark; only NSPhotoLibraryAddUsageDescription; rewarded grace 120 s. If a model is missing from
+per-item progress and cancel; JPG/PNG/HEIC, size options, quality slider, EXIF keep/strip including GPS;
+Photos/Files/Share run on the tap, no watermark; only NSPhotoLibraryAddUsageDescription; banner ads only (end of Home). If a model is missing from
 the release build, remove its AI claim before submitting.
 
 ## What's New, version 1.0 ({n('whats-new')})

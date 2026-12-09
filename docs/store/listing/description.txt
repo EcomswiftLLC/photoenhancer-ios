@@ -40,7 +40,7 @@ PRIVATE BY DESIGN
 Every photo is processed on your device. Clarivo never uploads your photos, has no account and needs no photo library access to open a photo: you choose each photo in Apple's picker. It only asks for permission to add photos when you save.
 
 FREE, WITH ADS
-Clarivo is free. It shows a small banner on the home screen, and saving or sharing may ask you to watch a short ad first, when one is available. You see the result before you save it, and a whole batch needs only one ad. Ads are shown by Google AdMob; your photos are never shared with them.
+Clarivo is free. The only ad is a small banner at the end of the home screen, shown by Google AdMob. Saving, sharing and exporting always run straight away. Your photos are never shared with advertisers.
 
 Works on iPhone and iPad with iOS 16 or later.
 

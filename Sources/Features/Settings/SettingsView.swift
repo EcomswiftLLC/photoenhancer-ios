@@ -26,7 +26,7 @@ struct SettingsView: View {
                             confirmingClear = true
                         }
                         .disabled(recentCount == 0)
-                        Text("Ads are shown by Google AdMob and can appear on Home. " + AdDisclosure.export
+                        Text("A banner ad from Google AdMob appears on the Home screen. It is the only ad in Clarivo."
                              + " Your photos are never shared with advertisers. Recent results stay on this device and are removed after 7 days.")
                             .font(CV.Font.caption)
                             .foregroundStyle(CV.Palette.mist)

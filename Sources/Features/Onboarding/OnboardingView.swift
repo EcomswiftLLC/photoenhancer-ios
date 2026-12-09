@@ -99,7 +99,7 @@ struct OnboardingView: View {
             }
             .buttonStyle(.cvPrimaryWide)
             .padding(.top, CV.Space.l)
-            Text("Clarivo is free, with ads. " + AdDisclosure.export)
+            Text("Clarivo is free. A small banner ad appears on the Home screen.")
                 .font(CV.Font.caption)
                 .foregroundStyle(CV.Palette.mist)
                 .multilineTextAlignment(.center)

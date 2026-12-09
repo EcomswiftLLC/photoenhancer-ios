@@ -7,7 +7,7 @@
 **App:** Photo Enhancer HD: Clarivo ("Clarivo", "the app")
 **Provider:** Ecom Swift LLC, 30 N Gould St #37906, Sheridan, WY 82801, United States ("we", "us")
 **Contact:** support@ecomswiftllc.com
-**Last updated:** November 25, 2026
+**Last updated:** December 9, 2026
 
 By downloading or using Clarivo you agree to these terms. If you do not agree, do not use the app.
 
@@ -23,9 +23,8 @@ We give you a personal, non-exclusive, non-transferable, revocable licence to in
 
 Clarivo is free. There is no subscription and no in-app purchase, and exports carry no watermark. The app is supported by advertising from Google AdMob:
 
-- a banner ad can appear on the Home screen;
-- before you save or share a finished photo, the app offers one rewarded video ad; you see the finished result first, a whole batch needs one ad, and further saves within 2 minutes after an ad do not show another one;
-- if no ad is available, saving goes ahead without one.
+- one banner ad can appear at the end of the Home screen; it is the only ad in the app;
+- saving, sharing and exporting never depend on an ad.
 
 Ads are provided by a third party. We do not control which ads are shown and are not responsible for the products, services or websites that ads promote. How ad data is handled is explained in the Privacy Policy.
 
@@ -43,7 +42,7 @@ Clarivo uses image-processing algorithms and AI models that run on your device. 
 
 ## 6. Acceptable use
 
-Do not misuse the app: do not interfere with ads or the reward process, tamper with the app or its storage to bypass the ad step, use automated means to generate ad impressions or rewards, or use the app in a way that breaks the law.
+Do not misuse the app: do not interfere with ads, tamper with the app or its storage, use automated means to generate ad impressions or clicks, or use the app in a way that breaks the law.
 
 ## 7. Third-party services
 

@@ -1,7 +1,7 @@
 import SwiftUI
 import StoreKit
 
-/// A recent result: look at it again, share or save it (through the same single rewarded ad), enhance it further, or delete it.
+/// A recent result: look at it again, share or save it, enhance it further, or delete it.
 struct RecentResultView: View {
     let item: HistoryStore.Item
     let onEnhanceAgain: (PhotoAsset) -> Void
@@ -32,11 +32,6 @@ struct RecentResultView: View {
                     if let status {
                         Label(status, systemImage: "checkmark.circle.fill").font(CV.Font.headline).foregroundStyle(CV.Palette.success)
                     }
-                    // Above the buttons: a tall photo can leave anything below them off screen.
-                    Text(AdDisclosure.export)
-                        .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("recent.adNote")
                     Button { save() } label: { Label("Save to Photos", systemImage: "photo.on.rectangle") }
                         .buttonStyle(.cvPrimaryWide)
                     HStack(spacing: CV.Space.s) {
@@ -102,37 +97,29 @@ struct RecentResultView: View {
                 status = nil
                 return
             }
-            RewardedGate.shared.requestExport {
-                Task {
-                    let item = ExportItem(url: fileURL, format: format, pixelSize: PixelSize(width: self.item.pixelWidth, height: self.item.pixelHeight))
-                    do {
-                        try await LibrarySaver.save([item])
-                        status = "Saved to Photos."
-                        CVHaptics.success()
-                        recordExport(.saved)
-                    } catch {
-                        status = nil
-                        recordExport(.failed)
-                    }
-                    RewardedGate.shared.exportEnded()
-                }
+            let item = ExportItem(url: fileURL, format: format, pixelSize: PixelSize(width: self.item.pixelWidth, height: self.item.pixelHeight))
+            do {
+                try await LibrarySaver.save([item])
+                status = "Saved to Photos."
+                CVHaptics.success()
+                recordExport(.saved)
+            } catch {
+                status = nil
+                recordExport(.failed)
             }
         }
     }
 
     private func share() {
-        RewardedGate.shared.requestExport {
-            shareURLs = [fileURL]
-            RewardedGate.shared.exportEnded()
-        }
+        shareURLs = [fileURL]
     }
 
     /// Counts the save or share for the rating rule and asks with Apple's prompt when the rule allows it.
     private func recordExport(_ outcome: ReviewPromptPolicy.Outcome) {
-        guard ReviewPromptTracker.shared.recordExport(outcome, adOrShareSheetOnScreen: RewardedGate.shared.isPresentingAd) else { return }
+        guard ReviewPromptTracker.shared.recordExport(outcome, shareSheetOnScreen: shareURLs != nil) else { return }
         Task {
             try? await Task.sleep(nanoseconds: 1_200_000_000)
-            guard shareURLs == nil, !RewardedGate.shared.isPresentingAd else { return }
+            guard shareURLs == nil else { return }
             requestReview()
             ReviewPromptTracker.shared.recordPromptShown()
         }

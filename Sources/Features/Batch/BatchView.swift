@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Batch queue: many photos, one preset for all of them, a preview on the first photo, then one export (one ad).
+/// Batch queue: many photos, one preset for all of them, a preview on the first photo, then one export.
 @MainActor
 final class BatchModel: ObservableObject {
     @Published private(set) var assets: [PhotoAsset]
@@ -243,10 +243,6 @@ struct BatchView: View {
             .buttonStyle(.cvPrimaryWide)
             .disabled(model.assets.isEmpty || model.previewing)
             .padding(.top, CV.Space.s)
-            Text(AdDisclosure.export + " One ad covers the whole batch.")
-                .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("batch.adNote")
         }
     }
 }

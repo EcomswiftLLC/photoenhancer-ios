@@ -25,10 +25,10 @@ SETTINGS
 Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.
 
 ADS
-One banner at the end of Home, only once loaded. Save to Photos, Share and Save to Files (export screen and Recent): if a rewarded ad is ready, an alert offers "Watch ad" or "Not now"; the action runs after the ad. If no ad is available (offline, no fill), it simply runs. One watched ad covers further saves for 2 minutes, and a whole batch. If an ad is closed early, the app waits up to 6 seconds for the next one.
+The only ad in the app is one banner at the end of the Home screen (below the samples and Recent), shown only once it has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files on the export screen (single photo and Batch) and on a Recent result run as soon as they are tapped, online or offline, and nothing is asked or shown first.
 
 RATING PROMPT
-Apple's requestReview only, never from a button: after a successful save or share, from the 3rd one on, with 2 days since install or 3 sessions, not within 60 seconds of an ad, once per version and at least 120 days apart. Apple decides whether it shows.
+Apple's requestReview only, never from a button: after a successful save or share, from the 3rd one on, with 2 days since install or 3 sessions, never over a share sheet, once per version and at least 120 days apart. Apple decides whether it shows.
 
 PERMISSIONS
 Add to Photos (when saving) and tracking. Opening photos needs none.

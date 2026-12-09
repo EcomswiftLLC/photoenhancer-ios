@@ -2,7 +2,7 @@ import SwiftUI
 import StoreKit
 
 /// Export: the finished result and its before/after come first, then format, size, quality and metadata, then
-/// Save to Photos, Share or Save to Files (each through one rewarded ad; a batch needs only one).
+/// Save to Photos, Share or Save to Files, which run as soon as they are tapped.
 struct ExportView: View {
     @StateObject private var model: ExportModel
     @Environment(\.dismiss) private var dismiss
@@ -70,10 +70,10 @@ struct ExportView: View {
             .onChangeCompat(of: model.reviewRequested) { _, requested in
                 guard requested else { return }
                 model.reviewRequested = false
-                // Shown a moment after the "Saved" confirmation appears, never over an ad or a share sheet.
+                // Shown a moment after the "Saved" confirmation appears, never over a share sheet or the Files picker.
                 Task {
                     try? await Task.sleep(nanoseconds: 1_200_000_000)
-                    guard model.shareURLs == nil, model.filesURLs == nil, !RewardedGate.shared.isPresentingAd else { return }
+                    guard model.shareURLs == nil, model.filesURLs == nil else { return }
                     requestReview()
                     ReviewPromptTracker.shared.recordPromptShown()
                 }
@@ -196,11 +196,6 @@ struct ExportView: View {
     private var actions: some View {
         VStack(alignment: .leading, spacing: CV.Space.s) {
             status
-            // Above the buttons: below them it can sit off screen on a small iPhone.
-            Text(AdDisclosure.export)
-                .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("export.adNote")
             Button {
                 model.perform(.photos)
             } label: {

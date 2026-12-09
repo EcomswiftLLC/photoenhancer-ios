@@ -12,7 +12,7 @@ name or subtitle. The descriptions are shorter than en-US on purpose; extend the
 - Subtitle (27): `Quitar desenfoque y ampliar`
 - Keywords (100): `ia,calidad,nitidez,restaurar,antiguas,colorear,borrosa,resolucion,enfocar,ruido,4k,pixel,cara,imagen`
 - Promo (139): `Fotos más nítidas, limpias y grandes en pocos toques. Ampliación con IA hasta 8x, desenfoque, color y restauración, todo en tu dispositivo.`
-- What's New: `Bienvenido a Clarivo. Amplía fotos 2x, 4x u 8x, afina fotos algo suaves, reduce el ruido, mejora retratos, colorea fotos en blanco y negro y restaura fotos antiguas, todo en tu dispositivo. Gratis y sin cuenta.`
+- What's New: `Bienvenido a Clarivo. Amplía fotos 2x, 4x u 8x, afina fotos algo suaves, reduce el ruido, mejora retratos, colorea fotos en blanco y negro y restaura fotos antiguas, todo en tu dispositivo y sin cuenta.`
 - Description:
 
 ```
@@ -29,7 +29,7 @@ Haz tus fotos más nítidas, limpias y grandes. Clarivo amplía, afina fotos alg
 - Lotes: muchas fotos con los mismos ajustes
 - Exportar en JPG, PNG o HEIC, conservar o quitar metadatos y ubicación. Sin marca de agua
 
-Gratis con anuncios: un banner en la pantalla de inicio. Al guardar o compartir, puede que se te pida ver antes un anuncio corto, cuando haya uno disponible; siempre ves el resultado primero. Un lote entero necesita un solo anuncio. Los anuncios los muestra Google AdMob; tus fotos nunca se comparten con ellos.
+Gratis con anuncios: el único anuncio es un pequeño banner al final de la pantalla de inicio, de Google AdMob. Guardar, compartir y exportar se hacen al momento. Tus fotos nunca se comparten con los anunciantes.
 ```
 
 ## French (fr-FR)
@@ -38,7 +38,7 @@ Gratis con anuncios: un banner en la pantalla de inicio. Al guardar o compartir,
 - Subtitle (29): `Défloutage, agrandir, netteté`
 - Keywords (99): `ia,qualite,restaurer,ancienne,coloriser,floue,resolution,nette,bruit,4k,pixel,visage,image,retouche`
 - Promo (159): `Des photos plus nettes, plus propres et plus grandes en quelques gestes. Agrandissement IA jusqu'à 8x, défloutage, couleur et restauration, sur votre appareil.`
-- What's New: `Bienvenue dans Clarivo. Agrandissez vos photos 2x, 4x ou 8x, réduisez le flou et le bruit, améliorez les portraits, colorisez le noir et blanc et restaurez les photos anciennes, sur votre appareil. Gratuit, sans compte.`
+- What's New: `Bienvenue dans Clarivo. Agrandissez vos photos 2x, 4x ou 8x, réduisez le flou et le bruit, améliorez les portraits, colorisez le noir et blanc et restaurez les photos anciennes, sur votre appareil, sans compte.`
 - Description:
 
 ```
@@ -55,7 +55,7 @@ Rendez vos photos plus nettes, plus propres et plus grandes. Clarivo agrandit, r
 - Traitement par lot
 - Export JPG, PNG ou HEIC, métadonnées et position conservées ou supprimées. Sans filigrane
 
-Gratuit avec publicités : une bannière sur l'écran d'accueil. Avant d'enregistrer ou de partager, une courte publicité peut vous être proposée, lorsqu'une est disponible ; vous voyez toujours le résultat d'abord. Un lot entier ne demande qu'une publicité. Les publicités sont diffusées par Google AdMob ; vos photos ne leur sont jamais transmises.
+Gratuit avec publicités : la seule publicité est une petite bannière en bas de l'écran d'accueil, diffusée par Google AdMob. Enregistrer, partager et exporter se font immédiatement. Vos photos ne sont jamais transmises aux annonceurs.
 ```
 
 ## German (de-DE)
@@ -64,7 +64,7 @@ Gratuit avec publicités : une bannière sur l'écran d'accueil. Avant d'enregis
 - Subtitle (26): `Unschärfe weg & vergrößern`
 - Keywords (98): `ki,qualität,restaurieren,alte,kolorieren,unscharf,auflösung,klar,rauschen,4k,pixel,gesicht,schärfe`
 - Promo (148): `Schärfere, sauberere und größere Fotos mit wenigen Tippern. KI-Vergrößerung bis 8x, Entwackeln, Kolorieren und Restaurieren, alles auf deinem Gerät.`
-- What's New: `Willkommen bei Clarivo. Vergrößere Fotos 2x, 4x oder 8x, reduziere Unschärfe und Rauschen, verbessere Porträts, koloriere Schwarzweißfotos und restauriere alte Abzüge, alles auf deinem Gerät. Kostenlos, ohne Konto.`
+- What's New: `Willkommen bei Clarivo. Vergrößere Fotos 2x, 4x oder 8x, reduziere Unschärfe und Rauschen, verbessere Porträts, koloriere Schwarzweißfotos und restauriere alte Abzüge, alles auf deinem Gerät, ohne Konto.`
 - Description:
 
 ```
@@ -81,7 +81,7 @@ Mach deine Fotos schärfer, sauberer und größer. Clarivo vergrößert, reduzie
 - Stapelverarbeitung
 - Export als JPG, PNG oder HEIC, Metadaten und Ort behalten oder entfernen. Kein Wasserzeichen
 
-Kostenlos mit Werbung: ein Banner auf dem Startbildschirm. Vor dem Sichern oder Teilen wirst du eventuell gebeten, eine kurze Werbung anzusehen, wenn eine verfügbar ist; du siehst das Ergebnis immer zuerst. Ein ganzer Stapel braucht nur eine Werbung. Die Werbung kommt von Google AdMob; deine Fotos werden nie an Google weitergegeben.
+Kostenlos mit Werbung: Die einzige Werbung ist ein kleines Banner am Ende des Startbildschirms, von Google AdMob. Sichern, Teilen und Exportieren laufen sofort. Deine Fotos werden nie an Werbetreibende weitergegeben.
 ```
 
 ## Chinese, Simplified (zh-Hans)
@@ -90,7 +90,7 @@ Kostenlos mit Werbung: ein Banner auf dem Startbildschirm. Vor dem Sichern oder 
 - Subtitle (9): `去模糊、放大、锐化` (never say 无损/lossless: upscaling is not lossless)
 - Keywords (43): `AI,画质,清晰,老照片,上色,黑白,模糊,分辨率,降噪,4K,人像,像素,图片,修图`
 - Promo: `轻点几下，让照片更清晰、更干净、更大。AI 放大最高 8 倍，去模糊、黑白上色与老照片修复，全部在你的设备上完成。`
-- What's New: `欢迎使用 Clarivo。将照片放大 2、4 或 8 倍，减少模糊和噪点，锐化人像，为黑白照片上色，修复老照片，全部在设备上完成。免费，无需账户。`
+- What's New: `欢迎使用 Clarivo。将照片放大 2、4 或 8 倍，减少模糊和噪点，锐化人像，为黑白照片上色，修复老照片，全部在设备上完成，无需账户。`
 - Description:
 
 ```
@@ -107,5 +107,5 @@ Kostenlos mit Werbung: ein Banner auf dem Startbildschirm. Vor dem Sichern oder 
 - 批量处理
 - 导出 JPG、PNG 或 HEIC，可保留或删除元数据和位置信息。无水印
 
-免费，含广告：主屏幕有一个横幅广告。保存或分享前，如有可用广告，可能会请你先观看一段短广告；你总是先看到处理结果。整批照片只需观看一次广告。广告由 Google AdMob 提供；你的照片绝不会分享给他们。
+免费，含广告：唯一的广告是主屏幕底部的一个小横幅，由 Google AdMob 提供。保存、分享和导出都会立即进行。你的照片绝不会分享给广告商。
 ```

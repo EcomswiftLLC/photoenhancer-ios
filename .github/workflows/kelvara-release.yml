@@ -2,10 +2,32 @@ name: Kelvara release (proxy)
 
 # Builds and uploads EcomswiftLLC/kelvara-ios with this repository's App Store Connect key secrets (same Apple team).
 # The build number is this workflow's run number. Remove once kelvara-ios has its own secrets.
+# The called workflow checks out kelvara-ios main and, after archiving, runs its .github/scripts/check-ads.sh (banner
+# is the only ad) and a read-only privacy manifest check. The source check below stops a release before any macOS time
+# is spent when main still carries the retired export ad step.
 on:
   workflow_dispatch:
 
 jobs:
+  banner-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: EcomswiftLLC/kelvara-ios
+          ref: main
+      - name: Kelvara main has the banner as its only ad
+        run: |
+          set -euo pipefail
+          test -f .github/scripts/check-ads.sh || { echo "kelvara-ios main has no .github/scripts/check-ads.sh: merge fix-5-6 first"; exit 1; }
+          if grep -rn -E "RewardedGate|RewardedPolicy|RewardedAd|KVRewardedAdUnitID|ADMOB_REWARDED_UNIT_ID" Sources Config project.yml; then
+            echo "kelvara-ios main still carries the export ad step: merge fix-5-6 first"
+            exit 1
+          fi
+          echo "OK: no export ad step in kelvara-ios main"
+
   release:
+    needs: banner-only
     uses: EcomswiftLLC/kelvara-ios/.github/workflows/release.yml@main
     secrets: inherit

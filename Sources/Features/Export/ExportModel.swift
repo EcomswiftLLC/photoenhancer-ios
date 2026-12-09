@@ -3,9 +3,8 @@ import UIKit
 
 /// Runs exports for one photo or a whole batch, and the action that follows (Photos, Share or Files).
 ///
-/// Order: Photos permission (for Save to Photos) -> one rewarded ad through `RewardedGate` (none when no ad is ready) ->
-/// full-resolution render -> save or share. A batch asks for one ad in total. Finished files are reused while the
-/// options stay the same, so Save and then Share renders once.
+/// Order: Photos permission (for Save to Photos) -> full-resolution render -> save or share. Nothing stands between the
+/// tap and the export. Finished files are reused while the options stay the same, so Save and then Share renders once.
 @MainActor
 final class ExportModel: ObservableObject {
     enum Phase: Equatable {
@@ -125,16 +124,10 @@ final class ExportModel: ObservableObject {
                     phase = .failed("Clarivo needs permission to add to Photos. Allow it in Settings, or use Share or Save to Files instead.")
                     return
                 }
-                gate(action)
+                start(action)
             }
         } else {
-            gate(action)
-        }
-    }
-
-    private func gate(_ action: Action) {
-        RewardedGate.shared.requestExport { [weak self] in
-            self?.start(action)
+            start(action)
         }
     }
 
@@ -144,8 +137,7 @@ final class ExportModel: ObservableObject {
         task?.cancel()
         if phase == .rendering { phase = .idle }
         progress = 0
-        RewardedGate.shared.exportEnded()
-        ReviewPromptTracker.shared.recordExport(.cancelled, adOrShareSheetOnScreen: false)
+        ReviewPromptTracker.shared.recordExport(.cancelled, shareSheetOnScreen: false)
     }
 
     private func start(_ action: Action) {
@@ -162,7 +154,6 @@ final class ExportModel: ObservableObject {
             guard let self else { return }
             await self.run(action, generation: id)
             UIApplication.shared.isIdleTimerDisabled = previousIdle
-            RewardedGate.shared.exportEnded()
         }
     }
 
@@ -190,18 +181,18 @@ final class ExportModel: ObservableObject {
         } catch let error as EnhanceError {
             guard id == generation else { return }
             phase = .failed(error.message)
-            ReviewPromptTracker.shared.recordExport(.failed, adOrShareSheetOnScreen: false)
+            ReviewPromptTracker.shared.recordExport(.failed, shareSheetOnScreen: false)
         } catch LibrarySaver.SaveError.denied {
             guard id == generation else { return }
             phase = .failed("Clarivo needs permission to add to Photos. Allow it in Settings, or use Share or Save to Files instead.")
-            ReviewPromptTracker.shared.recordExport(.failed, adOrShareSheetOnScreen: false)
+            ReviewPromptTracker.shared.recordExport(.failed, shareSheetOnScreen: false)
         } catch is CancellationError {
             guard id == generation else { return }
             phase = .idle
         } catch {
             guard id == generation else { return }
             phase = .failed("The photo could not be saved. Free some space and try again.")
-            ReviewPromptTracker.shared.recordExport(.failed, adOrShareSheetOnScreen: false)
+            ReviewPromptTracker.shared.recordExport(.failed, shareSheetOnScreen: false)
         }
     }
 
@@ -210,7 +201,7 @@ final class ExportModel: ObservableObject {
         shareURLs = nil
         filesURLs = nil
         guard completed, let results = cached?.results else {
-            ReviewPromptTracker.shared.recordExport(.cancelled, adOrShareSheetOnScreen: false)
+            ReviewPromptTracker.shared.recordExport(.cancelled, shareSheetOnScreen: false)
             return
         }
         phase = .saved(shared ? "Shared." : (results.count == 1 ? "Saved to Files." : "Saved \(results.count) photos to Files."))
@@ -224,7 +215,7 @@ final class ExportModel: ObservableObject {
             let title = index < assets.count ? assets[index].title : "Photo"
             HistoryStore.shared.add(fileAt: result.item.url, title: title, summary: Self.summary(recipe: recipe, size: result.item.pixelSize), image: result.image)
         }
-        let show = ReviewPromptTracker.shared.recordExport(outcome, adOrShareSheetOnScreen: RewardedGate.shared.isPresentingAd)
+        let show = ReviewPromptTracker.shared.recordExport(outcome, shareSheetOnScreen: shareURLs != nil || filesURLs != nil)
         if show { reviewRequested = true }
     }
 

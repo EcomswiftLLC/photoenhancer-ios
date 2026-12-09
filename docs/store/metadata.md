@@ -10,11 +10,11 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Home screen name | Clarivo | |
 | Promotional text | see below | 125 of 170 |
 | Keywords | ai,quality,restore,old,colorize,blurry,fix,resolution,clear,denoise,4k,pixel,face,clarity,picture | 97 of 100 |
-| Description | see below | 2798 of 4000 |
-| What's New (1.0) | see below | 188 of 4000 |
+| Description | see below | 2710 of 4000 |
+| What's New (1.0) | see below | 182 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Graphics & Design | |
-| Price | Free with ads (AdMob banner on Home + rewarded ad before save/share when one is available), no IAP | |
+| Price | Free with ads (one AdMob banner at the end of Home, banner ads only), no IAP | |
 | Bundle id | com.ecomswift.photoenhancer | |
 | Copyright | 2026 Ecom Swift LLC | |
 | Support URL | https://ecomswiftllc.github.io/clarivo/support/ | |
@@ -36,7 +36,7 @@ picture", "increase resolution", "4k upscale" and "clear photo" are covered.
 Make photos sharper, cleaner and larger in a few taps. AI upscale up to 8x, unblur, colorize and restore, all on your device.
 ```
 
-## Description (2798 of 4000)
+## Description (2710 of 4000)
 
 Honest wording (docs/DESIGN.md section 8): enhance, sharpen, upscale; never "recover lost detail" or face reconstruction;
 the heavy-blur limit and the ad model are stated plainly; no star or review claims, no competitor names.
@@ -84,7 +84,7 @@ PRIVATE BY DESIGN
 Every photo is processed on your device. Clarivo never uploads your photos, has no account and needs no photo library access to open a photo: you choose each photo in Apple's picker. It only asks for permission to add photos when you save.
 
 FREE, WITH ADS
-Clarivo is free. It shows a small banner on the home screen, and saving or sharing may ask you to watch a short ad first, when one is available. You see the result before you save it, and a whole batch needs only one ad. Ads are shown by Google AdMob; your photos are never shared with them.
+Clarivo is free. The only ad is a small banner at the end of the home screen, shown by Google AdMob. Saving, sharing and exporting always run straight away. Your photos are never shared with advertisers.
 
 Works on iPhone and iPad with iOS 16 or later.
 
@@ -98,17 +98,17 @@ cut or renamed): 2x/4x/8x, 8x capped at 8192 px long side and 48 MP with a notic
 tiled processing; unblur is noise reduction, the super-resolution pass at 1x and Core Image sharpen; super-resolution supersample denoise with strength; Vision face
 crops plus super-resolution (no generative face model); DDColor colorize on the full-resolution L channel; classical
 restore (scratch/dust, fade, de-yellow); auto fix; compare slider with synced zoom and hold-for-original; batch with
-per-item progress and cancel, one ad per batch; JPG/PNG/HEIC, size options, quality slider, EXIF keep/strip including GPS;
-Photos/Files/Share, no watermark; only NSPhotoLibraryAddUsageDescription; rewarded grace 120 s. If a model is missing from
+per-item progress and cancel; JPG/PNG/HEIC, size options, quality slider, EXIF keep/strip including GPS;
+Photos/Files/Share run on the tap, no watermark; only NSPhotoLibraryAddUsageDescription; banner ads only (end of Home). If a model is missing from
 the release build, remove its AI claim before submitting.
 
-## What's New, version 1.0 (188 of 4000)
+## What's New, version 1.0 (182 of 4000)
 
 ```
-Welcome to Clarivo. Upscale photos 2x, 4x or 8x, unblur, remove noise, sharpen portraits, colorize black-and-white photos and restore old prints, all on your device. Free, with no account.
+Welcome to Clarivo. Upscale photos 2x, 4x or 8x, unblur, remove noise, sharpen portraits, colorize black-and-white photos and restore old prints, all on your device, with no account.
 ```
 
-## App Review notes (2935 of 4000)
+## App Review notes (2915 of 4000)
 
 ```
 Clarivo enhances photos on the device with bundled Core ML models and image filters. No account, login, in-app purchase or demo credentials. Photos are never uploaded.
@@ -138,10 +138,10 @@ SETTINGS
 Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.
 
 ADS
-One banner at the end of Home, only once loaded. Save to Photos, Share and Save to Files (export screen and Recent): if a rewarded ad is ready, an alert offers "Watch ad" or "Not now"; the action runs after the ad. If no ad is available (offline, no fill), it simply runs. One watched ad covers further saves for 2 minutes, and a whole batch. If an ad is closed early, the app waits up to 6 seconds for the next one.
+The only ad in the app is one banner at the end of the Home screen (below the samples and Recent), shown only once it has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files on the export screen (single photo and Batch) and on a Recent result run as soon as they are tapped, online or offline, and nothing is asked or shown first.
 
 RATING PROMPT
-Apple's requestReview only, never from a button: after a successful save or share, from the 3rd one on, with 2 days since install or 3 sessions, not within 60 seconds of an ad, once per version and at least 120 days apart. Apple decides whether it shows.
+Apple's requestReview only, never from a button: after a successful save or share, from the 3rd one on, with 2 days since install or 3 sessions, never over a share sheet, once per version and at least 120 days apart. Apple decides whether it shows.
 
 PERMISSIONS
 Add to Photos (when saving) and tracking. Opening photos needs none.

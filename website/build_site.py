@@ -25,7 +25,7 @@ LEGAL = ROOT / "website" / "legal"
 PAIRS = ROOT / "website" / "compare" / "pairs.json"
 
 BASE = "https://ecomswiftllc.github.io/clarivo/"
-UPDATED = "2026-11-25"
+UPDATED = "2026-12-09"
 SITE_NAME = "Photo Enhancer HD: Clarivo"
 SUPPORT_EMAIL = "support@ecomswiftllc.com"
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -156,7 +156,7 @@ def compare_html(p, root):
 # ----------------------------------------------------------------------------- home
 FAQ = [
     ("Is Clarivo really free?",
-     "<p>Yes. There is no subscription, no in-app purchase and no watermark. Ads from Google AdMob pay for the app: a banner on the Home screen, and a short rewarded video before you save or share a result. You always see the finished photo first.</p>"),
+     "<p>Yes. There is no subscription, no in-app purchase and no watermark. Ads from Google AdMob pay for the app: one banner at the end of the Home screen. It is the only ad, and saving or sharing never waits for it.</p>"),
     ("Are my photos uploaded anywhere?",
      "<p>No. Your photos are processed on your device and never uploaded. The AI models are built into the app and run on your iPhone or iPad, so Clarivo also works offline. Your photos are never shared with the ad network.</p>"),
     ("Can it fix any blurry photo?",
@@ -167,8 +167,8 @@ FAQ = [
      "<p>They are an estimate. The colorize model adds natural-looking colour, but it cannot know the real colour of a coat or a car in a photo from 1900. Treat it as an interpretation, not a historical record.</p>"),
     ("Does Portrait change faces?",
      "<p>No. It finds faces and sharpens them with the same upscaling model used for the rest of the photo, then blends them back. It does not generate a new face.</p>"),
-    ("Why am I asked to watch an ad?",
-     "<p>Ads pay for the app. Before you save or share, the app offers a short video. A whole batch needs one ad, and saves in the 2 minutes after an ad need no other. If no ad is available, for example offline, the save goes ahead for free.</p>"),
+    ("Where do ads appear?",
+     "<p>Only at the end of the Home screen, as one banner. The editor, the compare view, Batch and export show no ads, and Save to Photos, Save to Files and Share run as soon as you tap them.</p>"),
     ("Does it need access to my photo library?",
      "<p>Not to open photos. You pick photos with the iOS photo picker or from Files, and Clarivo sees only what you choose. To save a result to Photos, it asks for add-only permission, which cannot read your library.</p>"),
     ("Which devices does it run on?",
@@ -297,15 +297,15 @@ def build_index(pairs):
           <div>
             <h3>Where you see ads</h3>
             <ul>
-              <li>A banner on the Home screen, never over your photo.</li>
-              <li>A short video before you save or share. You see the finished result first, a batch needs one ad, and saves in the next 2 minutes need none.</li>
+              <li>One banner at the end of the Home screen, never over your photo.</li>
+              <li>That banner is the only ad in the app.</li>
             </ul>
           </div>
           <div>
-            <h3>When no ad is available</h3>
+            <h3>Saving and sharing</h3>
             <ul>
-              <li>Saving goes ahead for free.</li>
-              <li>This happens, for example, when you are offline.</li>
+              <li>Save to Photos, Save to Files and Share run as soon as you tap them.</li>
+              <li>The editor, Batch and export screens show no ads.</li>
             </ul>
           </div>
         </div>
@@ -425,8 +425,8 @@ SUPPORT = [
      "<p>To keep your device responsive, results are limited to 8192 pixels on the long side and 48 megapixels. A large photo is reduced before the 8x pass so the result fits. Use 4x if you want to keep the original size as the starting point.</p>"),
     ("Processing is slow or stops",
      "<p>AI upscaling is heavy work, especially at 8x on older devices. Keep the app open until it finishes. If the device runs low on memory, Clarivo stops safely and tells you; try a smaller size or close other apps.</p>"),
-    ("Why am I asked to watch an ad?",
-     "<p>Ads pay for Clarivo. Before you save or share, the app offers a short video; a batch needs one ad, and saves in the next 2 minutes need none. If no ad is available, saving goes ahead for free.</p>"),
+    ("Where do ads appear?",
+     "<p>Ads pay for Clarivo. There is one banner at the end of the Home screen and no other ad. Saving and sharing run as soon as you tap them.</p>"),
     ("I want to change my ad or tracking choice",
      "<p>Open Settings in the app and use Privacy choices where it appears. You can also change tracking in iOS Settings under Privacy and Security, then Tracking.</p>"),
     ("I saw an ad that seems wrong",
