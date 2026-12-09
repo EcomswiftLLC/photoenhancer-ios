@@ -196,6 +196,11 @@ struct ExportView: View {
     private var actions: some View {
         VStack(alignment: .leading, spacing: CV.Space.s) {
             status
+            // Above the buttons: below them it can sit off screen on a small iPhone.
+            Text(AdDisclosure.export)
+                .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("export.adNote")
             Button {
                 model.perform(.photos)
             } label: {
@@ -211,10 +216,6 @@ struct ExportView: View {
             }
             .disabled(model.isBusy)
 
-            Text(AdDisclosure.export)
-                .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("export.adNote")
             Label("Your photos are processed on your device and never uploaded.", systemImage: "lock.shield")
                 .font(CV.Font.caption).foregroundStyle(CV.Palette.mist)
                 .fixedSize(horizontal: false, vertical: true)

@@ -1,7 +1,7 @@
 Make your photos sharper, cleaner and larger. Clarivo upscales, unblurs, removes noise, colorizes black-and-white photos and restores faded prints, right on your iPhone or iPad. Your photos are processed on your device and never uploaded. It is free and there is no account.
 
 AI UPSCALE 2x, 4x AND 8x
-- Enlarge small or cropped photos with an on-device AI model that adds fine, natural-looking texture as it scales
+- Enlarge small or cropped photos with an on-device AI model, for a larger picture with cleaner, sharper-looking edges. Results vary with the photo
 - 8x works in two passes up to 8192 pixels on the long side; Clarivo tells you when a photo had to be reduced first
 - Large photos are processed in tiles, so even big files stay smooth on your device
 

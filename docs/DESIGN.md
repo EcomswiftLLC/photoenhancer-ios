@@ -129,9 +129,9 @@ Calm, precise, plain. Short sentences, active verbs, sentence case, no exclamati
 1. Say **enhance, sharpen, upscale, reduce blur, reduce noise, colorize, restore** (restore = fix fading, scratches
    and dust). Never say "recover lost detail", "restore details that were never there", "reconstruct faces",
    "4K from any photo" or "perfect".
-2. Upscaling makes a photo larger and cleaner-looking; the AI predicts plausible fine texture. Copy may say
+2. Upscaling makes a photo larger and cleaner-looking; edges come out cleaner, results vary with the photo, and fine texture may look smooth. Copy may say
    "sharper, larger photos"; it may not say the result is the true original detail.
-3. Unblur "reduces motion blur and camera shake"; heavy blur may only improve a little. Say so in help text.
+3. Unblur "firms up slightly soft or shaken photos"; it does not remove motion blur and cannot undo heavy blur. Say so in help text.
 4. Colorize "adds natural-looking colour"; colours are an estimate, not the historical truth.
 5. Portrait enhance "sharpens faces"; it does not invent or change faces. Never "face restoration" / "reconstruction".
 6. Privacy line, use verbatim: **"Your photos are processed on your device and never uploaded."**

@@ -10,7 +10,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Home screen name | Clarivo | |
 | Promotional text | see below | 125 of 170 |
 | Keywords | ai,quality,restore,old,colorize,blurry,fix,resolution,clear,denoise,4k,pixel,face,clarity,picture | 97 of 100 |
-| Description | see below | 2764 of 4000 |
+| Description | see below | 2798 of 4000 |
 | What's New (1.0) | see below | 188 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Graphics & Design | |
@@ -36,7 +36,7 @@ picture", "increase resolution", "4k upscale" and "clear photo" are covered.
 Make photos sharper, cleaner and larger in a few taps. AI upscale up to 8x, unblur, colorize and restore, all on your device.
 ```
 
-## Description (2764 of 4000)
+## Description (2798 of 4000)
 
 Honest wording (docs/DESIGN.md section 8): enhance, sharpen, upscale; never "recover lost detail" or face reconstruction;
 the heavy-blur limit and the ad model are stated plainly; no star or review claims, no competitor names.
@@ -45,7 +45,7 @@ the heavy-blur limit and the ad model are stated plainly; no star or review clai
 Make your photos sharper, cleaner and larger. Clarivo upscales, unblurs, removes noise, colorizes black-and-white photos and restores faded prints, right on your iPhone or iPad. Your photos are processed on your device and never uploaded. It is free and there is no account.
 
 AI UPSCALE 2x, 4x AND 8x
-- Enlarge small or cropped photos with an on-device AI model that adds fine, natural-looking texture as it scales
+- Enlarge small or cropped photos with an on-device AI model, for a larger picture with cleaner, sharper-looking edges. Results vary with the photo
 - 8x works in two passes up to 8192 pixels on the long side; Clarivo tells you when a photo had to be reduced first
 - Large photos are processed in tiles, so even big files stay smooth on your device
 

@@ -160,7 +160,7 @@ FAQ = [
     ("Are my photos uploaded anywhere?",
      "<p>No. Your photos are processed on your device and never uploaded. The AI models are built into the app and run on your iPhone or iPad, so Clarivo also works offline. Your photos are never shared with the ad network.</p>"),
     ("Can it fix any blurry photo?",
-     "<p>It can make most photos look sharper and cleaner. Unblur reduces motion blur and camera shake, and Sharpen helps photos that are only a little soft. Heavy blur can improve, but detail that the camera never captured cannot be brought back, and no app can do that honestly.</p>"),
+     "<p>It can make most photos look sharper and cleaner. Unblur firms up slightly soft or shaken photos, and Sharpen helps photos that are only a little soft. It cannot undo heavy blur, and detail that the camera never captured cannot be brought back, and no app can do that honestly.</p>"),
     ("How large can a photo get?",
      "<p>Upscale offers 2x, 4x and 8x. The result can be up to 8192 pixels on its long side. If a photo is too big for 8x, Clarivo reduces it first and tells you.</p>"),
     ("Are the colours of a colorized photo accurate?",
@@ -191,8 +191,8 @@ def jsonld():
 
 
 TOOLS = [
-    ("Upscale", "2x 4x 8x", "Enlarge a small or cropped photo with an AI model that adds fine, natural-looking texture as it scales."),
-    ("Unblur", "", "Reduce motion blur and camera shake. Sharpen, with a strength slider, handles photos that are only a little soft."),
+    ("Upscale", "2x 4x 8x", "Enlarge a small or cropped photo with an AI model, for a larger picture with cleaner, sharper-looking edges. Results vary with the photo."),
+    ("Unblur", "", "Firms up slightly soft or shaken photos. It cannot undo heavy blur or bring back detail the camera never caught. Sharpen, with a strength slider, handles photos that are only a little soft."),
     ("Remove noise", "", "Clean up the grain of low light and high ISO, blended with the original to the strength you choose."),
     ("Portrait", "", "Find the faces in a photo and make them sharper, without inventing or changing them."),
     ("Colorize", "", "Add natural-looking colour to a black-and-white photo while keeping the full resolution of the original."),
@@ -203,7 +203,7 @@ TOOLS = [
 
 STRIP = [
     ("historic-building-lowres", "Small building photo", "600 px copy, for Upscale"),
-    ("street-sign-motion-blur", "Shaken street sign", "copy with added shake, for Unblur"),
+    ("street-sign-motion-blur", "Soft street sign", "copy with added softness, to try Unblur"),
     ("tabby-cat-noisy", "Grainy cat", "copy with added noise, for Remove noise"),
     ("old-street-1864", "Street scene, 1864", "faded albumen print, for Restore"),
     ("old-portrait-1859", "Portrait, about 1859", "salted paper print, for Colorize"),
@@ -331,11 +331,11 @@ def build_index(pairs):
 HOW = [
     ("Upscale 2x, 4x or 8x", "historic-building-lowres", True,
      "A copy of a building photo reduced to 474 &times; 600 pixels.",
-     "Choose 2x, 4x or 8x. The AI model works through the photo in small tiles, so even large photos stay smooth, and adds fine texture as it enlarges. 8x runs two passes and stops at 8192 pixels on the long side.",
-     "Upscaling predicts plausible texture. It makes a photo larger and cleaner, but it is not the original detail of the scene."),
+     "Choose 2x, 4x or 8x. The AI model works through the photo in small tiles, so even large photos stay smooth, and cleans up edges as it enlarges. 8x runs two passes and stops at 8192 pixels on the long side.",
+     "Upscaling makes a photo larger with cleaner edges. Results vary with the photo, and it does not bring back the original detail of the scene."),
     ("Unblur and Sharpen", "street-sign-motion-blur", False,
-     "A copy of a street sign photo with sideways camera shake added by us.",
-     "Unblur reduces mild blur and camera shake with an on-device AI pass plus sharpening. Sharpen is a lighter tool with a strength slider for photos that are only a little soft.",
+     "A copy of a street sign photo with softness added by us, to try Unblur and Sharpen.",
+     "Unblur firms up slightly soft or shaken photos with noise cleanup, an on-device AI pass and sharpening. It cannot undo heavy blur. Sharpen is a lighter tool with a strength slider for photos that are only a little soft.",
      "Heavy blur can improve, but detail the camera never captured cannot be brought back."),
     ("Remove noise", "tabby-cat-noisy", False,
      "A darker copy of a cat photo with sensor-style noise added by us.",
@@ -420,7 +420,7 @@ SUPPORT = [
     ("How do I enhance a photo?",
      "<ol><li>On Home, tap a tool, then choose a photo from Photos or Files, or try a sample.</li><li>Pick the settings, such as 4x for Upscale, and wait for the preview.</li><li>Compare with the before and after view.</li><li>Tap Save to Photos, Save to Files or Share.</li></ol>"),
     ("The result still looks soft",
-     "<p>Try Unblur for shake, then Sharpen with a higher strength. Very heavy blur, or a photo that was out of focus, can only improve a little: detail the camera never captured cannot be brought back. Starting from the original file, not a screenshot or a message attachment, gives the best result.</p>"),
+     "<p>Try Unblur for slight softness or shake, then Sharpen with a higher strength. Very heavy blur, or a photo that was out of focus, can only improve a little: detail the camera never captured cannot be brought back. Starting from the original file, not a screenshot or a message attachment, gives the best result.</p>"),
     ("8x says the photo was reduced first",
      "<p>To keep your device responsive, results are limited to 8192 pixels on the long side and 48 megapixels. A large photo is reduced before the 8x pass so the result fits. Use 4x if you want to keep the original size as the starting point.</p>"),
     ("Processing is slow or stops",
