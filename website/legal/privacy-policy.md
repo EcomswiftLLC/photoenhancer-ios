@@ -56,7 +56,7 @@ Some US state privacy laws treat advertising of this kind as "sharing" or "targe
 
 ## 5. Your choices about ads and tracking
 
-- **Consent form (EEA, UK and other regions where required).** On first launch a consent form from Google's User Messaging Platform may appear. You can accept, decline or manage your choices, and reopen it later in Settings, in the Privacy choices row.
+- **Consent form (EEA, UK and other regions where required).** On first launch a consent form from Google's User Messaging Platform may appear. You can accept, decline or manage your choices, and reopen it later in Settings, in the Ad privacy choices row (shown where the law requires it).
 - **Tracking prompt.** After the consent step, iOS may ask whether Clarivo may track you across apps and websites owned by other companies (App Tracking Transparency). If you tap "Ask App Not to Track", the advertising identifier is not shared and ads will be less personalised. The app works the same either way.
 - **iOS settings.** You can change the tracking choice at any time in Settings > Privacy & Security > Tracking, and reset your advertising identifier there.
 - **Ads cannot be switched off inside the app**, because ads are how Clarivo is paid for. If ads cannot load for you (for example offline, or because of your consent choice), no banner appears. Saving and sharing work the same either way.

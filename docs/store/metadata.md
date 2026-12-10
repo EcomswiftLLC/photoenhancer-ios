@@ -9,7 +9,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Subtitle | Unblur, Upscale & Sharpen | 25 of 30 |
 | Home screen name | Clarivo | |
 | Promotional text | see below | 125 of 170 |
-| Keywords | ai,quality,restore,old,colorize,blurry,fix,resolution,clear,denoise,4k,pixel,face,clarity,picture | 97 of 100 |
+| Keywords | ai,quality,restore,old,colorize,blurry,fix,resolution,clear,denoise,4k,enlarge,face,clarity,picture | 99 of 100 |
 | Description | see below | 2710 of 4000 |
 | What's New (1.0) | see below | 182 of 4000 |
 | Primary category | Photo & Video | |
@@ -108,7 +108,7 @@ the release build, remove its AI claim before submitting.
 Welcome to Clarivo. Upscale photos 2x, 4x or 8x, unblur, remove noise, sharpen portraits, colorize black-and-white photos and restore old prints, all on your device, with no account.
 ```
 
-## App Review notes (2915 of 4000)
+## App Review notes (3100 of 4000)
 
 ```
 Clarivo enhances photos on the device with bundled Core ML models and image filters. No account, login, in-app purchase or demo credentials. Photos are never uploaded.
@@ -135,10 +135,10 @@ BATCH (choose 2 or more photos)
 Pick a preset: Auto enhance, Unblur and sharpen, Old photo, Upscale 2x, Upscale 4x, Low light. Remove a photo with its x (when more than two). Continue to export.
 
 SETTINGS
-Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.
+Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Report an ad, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.
 
 ADS
-The only ad in the app is one banner at the end of the Home screen (below the samples and Recent), shown only once it has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files on the export screen (single photo and Batch) and on a Recent result run as soon as they are tapped, online or offline, and nothing is asked or shown first.
+The only ad in the app is one banner at the end of the Home screen (below the samples and Recent), shown only once it has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files on the export screen (single photo and Batch) and on a Recent result run as soon as they are tapped, online or offline, and nothing is asked or shown first. To report an ad: Settings (gear) > Help > "Report an ad" opens an email to support@ecomswiftllc.com; without a mail app it shows the address with a "Copy address" button.
 
 RATING PROMPT
 Apple's requestReview only, never from a button: after a successful save or share, from the 3rd one on, with 2 days since install or 3 sessions, never over a share sheet, once per version and at least 120 days apart. Apple decides whether it shows.

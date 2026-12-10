@@ -153,9 +153,22 @@ final class ExportTests: XCTestCase {
     func testLicencesAreBundled() {
         let entries = LicensesView.load()
         let names = entries.map(\.name).joined(separator: " ")
-        for required in ["Real-ESRGAN", "DDColor", "Google Mobile Ads", "User Messaging Platform"] {
+        for required in ["Real-ESRGAN", "DDColor", "ConvNeXt", "Google Mobile Ads", "User Messaging Platform"] {
             XCTAssertTrue(names.contains(required), "Licence for \(required) is missing")
         }
         XCTAssertTrue(entries.allSatisfy { !$0.text.isEmpty && !$0.license.isEmpty })
+        // The DDColor notice states the conversion changes (Apache 2.0, section 4(b)); ConvNeXt carries its MIT notice.
+        XCTAssertTrue(entries.first { $0.name.hasPrefix("DDColor") }?.text.contains("converted to Core ML") == true)
+        XCTAssertTrue(entries.first { $0.name.hasPrefix("ConvNeXt") }?.text.contains("Permission is hereby granted") == true)
+    }
+
+    /// Settings > Report an ad (Guideline 2.5.18) opens an email to support with the app name in the subject.
+    func testReportAdMailGoesToSupportWithSubject() {
+        let url = ReportAd.mailURL
+        XCTAssertEqual(url.scheme, "mailto")
+        let parts = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        XCTAssertEqual(parts?.path, "support@ecomswiftllc.com")
+        XCTAssertEqual(parts?.queryItems?.first { $0.name == "subject" }?.value, "Report an ad (Clarivo)")
+        XCTAssertEqual(parts?.queryItems?.first { $0.name == "body" }?.value?.isEmpty, false)
     }
 }

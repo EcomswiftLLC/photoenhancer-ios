@@ -10,7 +10,7 @@ name or subtitle. The descriptions are shorter than en-US on purpose; extend the
 
 - Name (25): `Mejorar Fotos HD: Clarivo`
 - Subtitle (27): `Quitar desenfoque y ampliar`
-- Keywords (100): `ia,calidad,nitidez,restaurar,antiguas,colorear,borrosa,resolucion,enfocar,ruido,4k,pixel,cara,imagen`
+- Keywords (94): `ia,calidad,nitidez,restaurar,antiguas,colorear,borrosa,resolucion,enfocar,ruido,4k,cara,imagen`
 - Promo (139): `Fotos más nítidas, limpias y grandes en pocos toques. Ampliación con IA hasta 8x, desenfoque, color y restauración, todo en tu dispositivo.`
 - What's New: `Bienvenido a Clarivo. Amplía fotos 2x, 4x u 8x, afina fotos algo suaves, reduce el ruido, mejora retratos, colorea fotos en blanco y negro y restaura fotos antiguas, todo en tu dispositivo y sin cuenta.`
 - Description:
@@ -36,7 +36,7 @@ Gratis con anuncios: el único anuncio es un pequeño banner al final de la pant
 
 - Name (27): `Améliorer Photo HD: Clarivo`
 - Subtitle (29): `Défloutage, agrandir, netteté`
-- Keywords (99): `ia,qualite,restaurer,ancienne,coloriser,floue,resolution,nette,bruit,4k,pixel,visage,image,retouche`
+- Keywords (93): `ia,qualite,restaurer,ancienne,coloriser,floue,resolution,nette,bruit,4k,visage,image,retouche`
 - Promo (159): `Des photos plus nettes, plus propres et plus grandes en quelques gestes. Agrandissement IA jusqu'à 8x, défloutage, couleur et restauration, sur votre appareil.`
 - What's New: `Bienvenue dans Clarivo. Agrandissez vos photos 2x, 4x ou 8x, réduisez le flou et le bruit, améliorez les portraits, colorisez le noir et blanc et restaurez les photos anciennes, sur votre appareil, sans compte.`
 - Description:
@@ -62,7 +62,7 @@ Gratuit avec publicités : la seule publicité est une petite bannière en bas d
 
 - Name (27): `Foto Verbessern HD: Clarivo`
 - Subtitle (26): `Unschärfe weg & vergrößern`
-- Keywords (98): `ki,qualität,restaurieren,alte,kolorieren,unscharf,auflösung,klar,rauschen,4k,pixel,gesicht,schärfe`
+- Keywords (92): `ki,qualität,restaurieren,alte,kolorieren,unscharf,auflösung,klar,rauschen,4k,gesicht,schärfe`
 - Promo (148): `Schärfere, sauberere und größere Fotos mit wenigen Tippern. KI-Vergrößerung bis 8x, Entwackeln, Kolorieren und Restaurieren, alles auf deinem Gerät.`
 - What's New: `Willkommen bei Clarivo. Vergrößere Fotos 2x, 4x oder 8x, reduziere Unschärfe und Rauschen, verbessere Porträts, koloriere Schwarzweißfotos und restauriere alte Abzüge, alles auf deinem Gerät, ohne Konto.`
 - Description:

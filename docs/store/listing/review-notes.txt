@@ -22,10 +22,10 @@ BATCH (choose 2 or more photos)
 Pick a preset: Auto enhance, Unblur and sharpen, Old photo, Upscale 2x, Upscale 4x, Low light. Remove a photo with its x (when more than two). Continue to export.
 
 SETTINGS
-Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.
+Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Report an ad, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.
 
 ADS
-The only ad in the app is one banner at the end of the Home screen (below the samples and Recent), shown only once it has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files on the export screen (single photo and Batch) and on a Recent result run as soon as they are tapped, online or offline, and nothing is asked or shown first.
+The only ad in the app is one banner at the end of the Home screen (below the samples and Recent), shown only once it has loaded. No other screen shows an ad. Saving, sharing and exporting are never gated: Save to Photos, Share and Save to Files on the export screen (single photo and Batch) and on a Recent result run as soon as they are tapped, online or offline, and nothing is asked or shown first. To report an ad: Settings (gear) > Help > "Report an ad" opens an email to support@ecomswiftllc.com; without a mail app it shows the address with a "Copy address" button.
 
 RATING PROMPT
 Apple's requestReview only, never from a button: after a successful save or share, from the 3rd one on, with 2 days since install or 3 sessions, never over a share sheet, once per version and at least 120 days apart. Apple decides whether it shows.

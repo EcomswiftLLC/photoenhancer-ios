@@ -1,10 +1,28 @@
 import SwiftUI
+import UIKit
+
+/// "Report an ad" in Settings: an email to support with the app name in the subject. When no mail app can take the
+/// link, Settings shows the address with a Copy button instead, so the row always does something.
+enum ReportAd {
+    static let address = "support@ecomswiftllc.com"
+    static let subject = "Report an ad (Clarivo)"
+    static let body = "What did the ad show, and roughly when did you see it? A screenshot helps if you have one.\n\n"
+
+    static var mailURL: URL {
+        var c = URLComponents()
+        c.scheme = "mailto"
+        c.path = address
+        c.queryItems = [URLQueryItem(name: "subject", value: subject), URLQueryItem(name: "body", value: body)]
+        return c.url!
+    }
+}
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @ObservedObject private var ads = AdsManager.shared
     @State private var confirmingClear = false
+    @State private var showReportAdAddress = false
     @State private var recentCount = HistoryStore.shared.items().count
 
     private let mailURL = URL(string: "mailto:support@ecomswiftllc.com")!
@@ -38,6 +56,9 @@ struct SettingsView: View {
                         link("Support", symbol: "questionmark.circle", url: AppInfo.supportURL)
                         CVHairline()
                         link("Email us", symbol: "envelope", url: mailURL)
+                        CVHairline()
+                        row("Report an ad", symbol: "exclamationmark.bubble") { reportAd() }
+                            .accessibilityIdentifier("settings.reportAd")
                         CVHairline()
                         row("Rate this app", symbol: "star") { rate() }
                     }
@@ -75,8 +96,20 @@ struct SettingsView: View {
             } message: {
                 Text("They are removed from this device. Copies you saved to Photos or Files stay.")
             }
+            .alert("Report an ad", isPresented: $showReportAdAddress) {
+                Button("Copy address") { UIPasteboard.general.string = ReportAd.address }
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Mail isn't set up on this device. Email \(ReportAd.address) and tell us what the ad showed.")
+            }
         }
         .preferredColorScheme(.dark)
+    }
+
+    private func reportAd() {
+        openURL(ReportAd.mailURL) { accepted in
+            if !accepted { showReportAdAddress = true }
+        }
     }
 
     /// Opens the App Store's write-a-review page.

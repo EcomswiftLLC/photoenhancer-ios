@@ -428,9 +428,9 @@ SUPPORT = [
     ("Where do ads appear?",
      "<p>Ads pay for Clarivo. There is one banner at the end of the Home screen and no other ad. Saving and sharing run as soon as you tap them.</p>"),
     ("I want to change my ad or tracking choice",
-     "<p>Open Settings in the app and use Privacy choices where it appears. You can also change tracking in iOS Settings under Privacy and Security, then Tracking.</p>"),
+     "<p>Open Settings in the app and use the Ad privacy choices row, which appears where the law requires it. You can also change tracking in iOS Settings under Privacy and Security, then Tracking.</p>"),
     ("I saw an ad that seems wrong",
-     "<p>Write to us with roughly when you saw it and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
+     "<p>In the app, open Settings and tap Report an ad. It starts an email to us with the subject filled in; if your device has no mail app set up, it shows our address with a button to copy it. You can also write to us. Tell us roughly when you saw the ad and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
 ]
 
 

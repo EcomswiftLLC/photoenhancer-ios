@@ -21,7 +21,7 @@ COMPETITORS = ["remini", "picwish", "fotor", "vivid", "myheritage", "deep nostal
 BANNED = ["best ", "#1", "number one", "award", "5-star", "five star", "guaranteed", "recover lost", "lost detail",
           "restore detail", "reconstruct", "face restoration", "perfect", "magic", "revolutionary", "like new"]
 PRICE_WORDS = ["free", "price", "cheap", "discount", "sale", "deal", "offer", "gratis", "trial"]
-OTHER_PLATFORMS = ["android", "google play", "play store", "windows phone", "huawei", "harmonyos"]
+OTHER_PLATFORMS = ["android", "google play", "play store", "windows phone", "huawei", "harmonyos", "pixel", "galaxy"]
 AD_STEP_WORDS = ["rewarded", "reward", "watch a", "watch an", "short ad", "full-screen ad", "interstitial", "video ad",
                  "later version", "future version", "coming soon"]
 STOP = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with"}
@@ -76,10 +76,10 @@ def check(t):
             errs.append(f"dishonest or unprovable wording: {bad.strip()}")
     for k in ("name", "subtitle", "keywords", "promo", "whats-new"):
         for w in PRICE_WORDS:
-            if re.search(rf"{w}", t[k].lower()):
+            if re.search(rf"\b{w}\b", t[k].lower()):
                 errs.append(f"{k}: price word '{w}' (only the description may say the app is free)")
     for p in OTHER_PLATFORMS:
-        if re.search(rf"{p}", blob):
+        if re.search(rf"\b{p}\b", blob):
             errs.append(f"other mobile platform named: {p}")
     for w in AD_STEP_WORDS:
         if w in blob:

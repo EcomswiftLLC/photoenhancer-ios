@@ -95,6 +95,8 @@ final class FirstRunUITests: XCTestCase {
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 10), "Settings has no Done button")
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Rate this app'")).firstMatch.exists, "Settings has no Rate this app row")
+        // Report an ad (Guideline 2.5.18) is a row in Settings.
+        XCTAssertTrue(app.buttons["settings.reportAd"].exists, "Settings has no Report an ad row")
         app.buttons["Done"].tap()
         XCTAssertTrue(app.buttons["Choose photos"].waitForExistence(timeout: 10))
 
