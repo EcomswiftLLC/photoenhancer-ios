@@ -133,7 +133,7 @@ Calm, precise, plain. Short sentences, active verbs, sentence case, no exclamati
    "sharper, larger photos"; it may not say the result is the true original detail.
 3. Unblur "firms up slightly soft or shaken photos"; it does not remove motion blur and cannot undo heavy blur. Say so in help text.
 4. Colorize "adds natural-looking colour"; colours are an estimate, not the historical truth.
-5. Portrait enhance "sharpens faces"; it does not invent or change faces. Never "face restoration" / "reconstruction".
+5. Portrait enhance "sharpens faces" with the upscale model; like Upscale it can add fine texture, but it does not generate a new face or change how someone looks. Never "face restoration" / "reconstruction".
 6. Privacy line, use verbatim: **"Your photos are processed on your device and never uploaded."**
    (Ads: "Ads are shown by Google AdMob; your photos are never shared with them.")
 7. Before/after images in the store and on the website must be real outputs of the app's own models on the real

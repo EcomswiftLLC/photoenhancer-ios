@@ -14,7 +14,7 @@ REMOVE NOISE
 - Clean up grain from low light and high ISO, with a strength slider that blends with the original
 
 PORTRAIT
-- Sharpens faces it finds in the photo and blends them back smoothly. It enhances what is there; it does not invent or change faces
+- Sharpens the faces it finds with the same AI model as Upscale and blends them back smoothly. Like Upscale, it can add fine texture, but it does not generate a new face or change how someone looks
 
 COLORIZE BLACK-AND-WHITE PHOTOS
 - Adds natural-looking colour to old black-and-white photos with an AI colorize model, while keeping the full resolution of the original. Colours are an estimate, not a historical record

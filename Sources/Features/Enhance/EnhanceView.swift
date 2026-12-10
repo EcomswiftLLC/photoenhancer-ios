@@ -97,7 +97,7 @@ struct EnhanceView: View {
                     .labelStyle(.titleAndIcon)
             }
             .buttonStyle(CVButtonStyle(kind: .primary))
-            .disabled(model.beforeImage == nil)
+            .disabled(!model.canExport)
             .accessibilityHint(Text("Choose a format and size, then save or share"))
         }
         .padding(.horizontal, CV.Space.m)

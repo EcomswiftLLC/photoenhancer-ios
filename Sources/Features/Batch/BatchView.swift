@@ -10,8 +10,13 @@ final class BatchModel: ObservableObject {
     @Published private(set) var after: UIImage?
     @Published private(set) var previewing = false
     @Published private(set) var previewError: String?
+    /// The preset `after` was made with, for the current first photo (nil until the current preview finishes).
+    @Published private(set) var previewPreset: ToolSettings.Preset?
     private var previewTask: Task<Void, Never>?
     private var token: CancelToken?
+    /// Bumped by every preview run, so a run that was replaced (preset changed, photo removed) never touches the
+    /// state of the run that replaced it.
+    private var previewGeneration = 0
     let enhancer: Enhancer
 
     init(assets: [PhotoAsset], enhancer: Enhancer = .shared) {
@@ -39,16 +44,28 @@ final class BatchModel: ObservableObject {
         runPreview()
     }
 
+    /// Continue opens the export only for a finished preview of the chosen preset.
+    var canContinue: Bool {
+        !assets.isEmpty && !previewing && previewError == nil && after != nil && previewPreset == preset
+    }
+
     /// The preset on the first photo at preview size, so the result is seen before anything is saved.
     func runPreview() {
         token?.cancel()
         previewTask?.cancel()
-        guard let first = assets.first else { return }
+        previewGeneration += 1
+        let generation = previewGeneration
+        guard let first = assets.first else {
+            previewing = false
+            return
+        }
+        let preset = self.preset
         let recipe = preset.settings.recipe
         let newToken = CancelToken()
         token = newToken
         previewing = true
         previewError = nil
+        previewPreset = nil
         let enhancer = self.enhancer
         previewTask = Task { [weak self] in
             do {
@@ -58,18 +75,23 @@ final class BatchModel: ObservableObject {
                     let result = try await enhancer.run(recipe, on: base, applyCap: true, cancel: newToken)
                     return (base, result.image)
                 }.value
-                guard let self, !Task.isCancelled else { return }
+                guard let self, generation == self.previewGeneration else { return }
+                self.previewing = false
                 if let output {
                     self.before = UIImage(cgImage: output.0)
                     self.after = UIImage(cgImage: output.1)
+                    self.previewPreset = preset
+                } else {
+                    self.previewError = EnhanceError.unreadableImage.message
                 }
-                self.previewing = false
             } catch let error as EnhanceError {
-                guard let self else { return }
+                guard let self, generation == self.previewGeneration else { return }
                 self.previewing = false
-                if error != .cancelled { self.previewError = error.message }
+                self.previewError = error == .cancelled ? nil : error.message
             } catch {
-                self?.previewing = false
+                guard let self, generation == self.previewGeneration else { return }
+                self.previewing = false
+                self.previewError = EnhanceError.modelFailed("\(error)").message
             }
         }
     }
@@ -241,7 +263,7 @@ struct BatchView: View {
                 Label("Continue to export", systemImage: "square.and.arrow.up")
             }
             .buttonStyle(.cvPrimaryWide)
-            .disabled(model.assets.isEmpty || model.previewing)
+            .disabled(!model.canContinue)
             .padding(.top, CV.Space.s)
         }
     }

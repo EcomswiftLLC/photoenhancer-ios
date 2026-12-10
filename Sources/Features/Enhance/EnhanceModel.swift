@@ -104,6 +104,8 @@ final class EnhanceModel: ObservableObject {
     private var token: CancelToken?
     private var watchID: UUID?
     private var generation = 0
+    /// The recipe the current `afterImage` was made with (nil when there is no finished result).
+    private var resultRecipe: [EnhanceOperation]?
     /// Results of recipe prefixes for the current base, so changing a later step does not rerun the models.
     private var cache: [String: CGImage] = [:]
     private var cacheBaseKey = ""
@@ -141,12 +143,21 @@ final class EnhanceModel: ObservableObject {
 
     var hasChanges: Bool { !settings.enabled.isEmpty }
 
+    /// Export opens only when the comparison shows the current choices: not while a run is going, and not when the
+    /// last finished result was made with other tools (after Stop or an error), so the export screen never shows an
+    /// old or unenhanced picture as the result.
+    var canExport: Bool {
+        guard beforeImage != nil, !isProcessing else { return false }
+        let recipe = settings.recipe
+        return recipe.isEmpty || (afterImage != nil && resultRecipe == recipe)
+    }
+
     func cancel() {
         token?.cancel()
         task?.cancel()
         isProcessing = false
         progress = 0
-        message = "Stopped. The comparison shows the last finished result."
+        message = "Stopped. The comparison shows the last finished result. Change a tool to run it again, then export."
     }
 
     // MARK: Running
@@ -177,6 +188,7 @@ final class EnhanceModel: ObservableObject {
         beforeImage = UIImage(cgImage: input)
         if recipe.isEmpty {
             afterImage = nil
+            resultRecipe = []
             isProcessing = false
             return
         }
@@ -219,6 +231,7 @@ final class EnhanceModel: ObservableObject {
                 for (k, v) in newEntries { self.cache[k] = v }
                 if self.cache.count > 8 { self.cache = newEntries }
                 self.afterImage = UIImage(cgImage: current)
+                self.resultRecipe = recipe
                 self.isProcessing = false
                 self.progress = 1
                 self.message = Self.describe(stepNotes)

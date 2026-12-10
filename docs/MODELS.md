@@ -189,12 +189,17 @@ NAFNet's repository also contains BasicSR code (Copyright 2018-2020 BasicSR Auth
 
 ### DDColor (ddcolor_paper_tiny) - Apache License 2.0
 Model: DDColor, "DDColor: Towards Photo-Realistic Image Colorization via Dual Decoders" (Kang, Yang, Ouyang, Ren, Li, Xie, ICCV 2023), https://github.com/piddnad/DDColor, weights https://huggingface.co/piddnad/DDColor-models (licence: apache-2.0). Converted to Core ML (modified: spectral norm folded, einsum rewritten as matmul, gray conversion added in the graph - see `coreml/archs/ddcolor.py`).
-DDColor includes code derived from ConvNeXt (Copyright (c) Meta Platforms, Inc. and affiliates, MIT License) and DETR / Mask2Former transformer code (Copyright (c) Facebook, Inc. and its affiliates, Apache License 2.0).
+DDColor includes code derived from (checked against piddnad/DDColor @ 2adb63f, files under `basicsr/archs/ddcolor_arch_utils/`):
+- ConvNeXt (`convnext.py`) - Copyright (c) Meta Platforms, Inc. and affiliates - MIT License.
+- Mask2Former (`transformer_utils.py`: SelfAttentionLayer, CrossAttentionLayer, FFNLayer, MLP) - Copyright (c) 2022 Meta, Inc. - MIT License (facebookresearch/Mask2Former LICENSE).
+- DETR (`position_encoding.py`, "Modified from detr") - Copyright 2020 - present, Facebook, Inc - Apache License 2.0.
+- ColorFormer (`unet.py`, credited in the DDColor README) - Copyright (C) 2022 THL A29 Limited, a Tencent company - BSD 3-Clause License. ColorFormer's blocks come from DeOldify (Copyright (c) 2018 Jason Antic, MIT License: CustomPixelShuffle_ICNR, UnetBlockWide, custom_conv_layer) and fastai v1 (Copyright 2017 onwards, fast.ai, Inc., Apache License 2.0: Hook, SelfAttention, conv_layer, batchnorm_2d, icnr).
+The full notices are in `Sources/Resources/Licenses.json` (shown in Settings > Open-source licences), including the full Apache License 2.0 text.
 
 Short attribution lines for the in-app screen (v1 bundles Real-ESRGAN and DDColor only; add the NAFNet/BasicSR lines only if NAFNetDeblur ships later):
 - "Real-ESRGAN (realesr-general-x4v3) - Copyright (c) 2021 Xintao Wang - BSD 3-Clause License"
 - "NAFNet - Copyright (c) 2022 megvii-model - MIT License"
-- "DDColor - Copyright (c) 2022-2023 Xiaoyang Kang et al. (piddnad/DDColor) - Apache License 2.0; includes ConvNeXt (Meta Platforms, MIT) and DETR-derived code (Facebook, Apache 2.0)"
+- "DDColor - Copyright (c) 2022-2023 Xiaoyang Kang et al. (piddnad/DDColor) - Apache License 2.0; includes ConvNeXt (Meta Platforms, MIT), Mask2Former (Meta, MIT), DETR (Facebook, Apache 2.0), ColorFormer (Tencent, BSD 3-Clause), DeOldify (Jason Antic, MIT) and fastai (fast.ai, Apache 2.0) code"
 - "BasicSR - Copyright 2018-2020 BasicSR Authors - Apache License 2.0"
 
 ConvNeXt (MIT):

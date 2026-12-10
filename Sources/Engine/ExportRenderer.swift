@@ -140,6 +140,9 @@ enum ExportRenderer {
         var item: ExportItem
         var image: CGImage
         var notes: EnhanceNotes
+        /// The steps that were actually applied (the export size replaces the workspace's upscale step), so Recent
+        /// never says "Upscale" for a photo saved at its original size.
+        var operations: [EnhanceOperation]
     }
 
     static func render(
@@ -168,7 +171,7 @@ enum ExportRenderer {
                               sourceMetadata: asset.metadata, keepMetadata: options.keepMetadata)
         progress(1)
         let item = ExportItem(url: url, format: options.format, pixelSize: PixelSize(width: output.image.width, height: output.image.height))
-        return Result(item: item, image: output.image, notes: output.notes)
+        return Result(item: item, image: output.image, notes: output.notes, operations: ops)
     }
 
     /// "Clarivo-Old-portrait-20261125-0941-3F2A.jpg": readable, unique, safe characters only.

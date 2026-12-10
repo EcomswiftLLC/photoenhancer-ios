@@ -38,7 +38,7 @@ You confirm that you have the right to use and edit the photos you open, and tha
 
 ## 5. What enhancement can and cannot do
 
-Clarivo uses image-processing algorithms and AI models that run on your device. Upscaling, unblur, noise reduction and portrait enhancement make photos look sharper and cleaner by predicting plausible fine texture; they cannot recover detail that the camera never captured, and heavy blur may improve only a little. Colorizing produces an estimate of natural colours, not the true historical colours. Results depend on the photo you start from and can contain artefacts, so check every result before you rely on it, publish it or use it as evidence of anything.
+Clarivo uses image-processing algorithms and AI models that run on your device. Upscaling, unblur, noise reduction and portrait enhancement make photos look sharper and cleaner by predicting plausible fine texture; they cannot recover detail that the camera never captured, and heavy blur may improve only a little. Portrait enhancement works only on the faces it finds and does not generate a new face or change how someone looks. Colorizing produces an estimate of natural colours, not the true historical colours. Results depend on the photo you start from and can contain artefacts, so check every result before you rely on it, publish it or use it as evidence of anything.
 
 ## 6. Acceptable use
 

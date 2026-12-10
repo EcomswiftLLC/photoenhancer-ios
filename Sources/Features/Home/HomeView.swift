@@ -26,6 +26,7 @@ final class HomeModel: ObservableObject {
     @Published private(set) var samples: [SampleCard] = []
     @Published var importing = false
     @Published var notice: String?
+    @Published var noticeTitle = ""
 
     func refresh() {
         recent = HistoryStore.shared.items()
@@ -144,9 +145,9 @@ struct HomeView: View {
         .onDrop(of: [UTType.image], isTargeted: $dropTargeted) { providers in
             Task {
                 model.importing = true
-                let assets = await MediaImport.assets(fromDrop: providers)
+                let loaded = await MediaImport.assets(fromDrop: providers)
                 model.importing = false
-                open(assets, failed: providers.count - assets.count)
+                open(loaded.assets, failed: loaded.failed, skipped: loaded.skipped)
             }
             return true
         }
@@ -166,7 +167,7 @@ struct HomeView: View {
                 model.importing = true
                 let loaded = await MediaImport.assets(fromFiles: urls)
                 model.importing = false
-                open(loaded.assets, failed: loaded.failed)
+                open(loaded.assets, failed: loaded.failed, skipped: loaded.skipped)
             }
         }
         .fullScreenCover(item: $session, onDismiss: { model.refresh() }) { session in
@@ -177,7 +178,8 @@ struct HomeView: View {
         .fullScreenCover(item: $batchSession, onDismiss: { model.refresh() }) { session in
             BatchView(assets: session.assets)
         }
-        .sheet(isPresented: $showingSettings) { SettingsView() }
+        // Settings can clear Recent, so Home reloads the list when it closes.
+        .sheet(isPresented: $showingSettings, onDismiss: { model.refresh() }) { SettingsView() }
         .sheet(item: $openResult, onDismiss: { model.refresh() }) { item in
             RecentResultView(item: item) { asset in
                 openResult = nil
@@ -187,7 +189,7 @@ struct HomeView: View {
                 }
             }
         }
-        .alert("Some files could not be opened", isPresented: Binding(get: { model.notice != nil }, set: { if !$0 { model.notice = nil } })) {
+        .alert(model.noticeTitle, isPresented: Binding(get: { model.notice != nil }, set: { if !$0 { model.notice = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(model.notice ?? "")
@@ -196,11 +198,10 @@ struct HomeView: View {
         .task { await model.loadSamples() }
     }
 
-    private func open(_ assets: [PhotoAsset], failed: Int) {
-        if failed > 0 {
-            model.notice = failed == 1
-                ? "One file is not a photo Clarivo can read (JPEG, HEIC, PNG and most camera formats work)."
-                : "\(failed) files are not photos Clarivo can read (JPEG, HEIC, PNG and most camera formats work)."
+    private func open(_ assets: [PhotoAsset], failed: Int, skipped: Int = 0) {
+        if let notice = MediaImport.importNotice(failed: failed, skipped: skipped) {
+            model.noticeTitle = notice.title
+            model.notice = notice.message
         }
         if assets.count == 1 {
             session = WorkSession(assets: assets)

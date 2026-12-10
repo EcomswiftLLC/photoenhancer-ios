@@ -10,7 +10,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. The c
 | Home screen name | Clarivo | |
 | Promotional text | see below | 125 of 170 |
 | Keywords | ai,quality,restore,old,colorize,blurry,fix,resolution,clear,denoise,4k,enlarge,face,clarity,picture | 99 of 100 |
-| Description | see below | 2710 of 4000 |
+| Description | see below | 2776 of 4000 |
 | What's New (1.0) | see below | 182 of 4000 |
 | Primary category | Photo & Video | |
 | Secondary category | Graphics & Design | |
@@ -36,7 +36,7 @@ picture", "increase resolution", "4k upscale" and "clear photo" are covered.
 Make photos sharper, cleaner and larger in a few taps. AI upscale up to 8x, unblur, colorize and restore, all on your device.
 ```
 
-## Description (2710 of 4000)
+## Description (2776 of 4000)
 
 Honest wording (docs/DESIGN.md section 8): enhance, sharpen, upscale; never "recover lost detail" or face reconstruction;
 the heavy-blur limit and the ad model are stated plainly; no star or review claims, no competitor names.
@@ -58,7 +58,7 @@ REMOVE NOISE
 - Clean up grain from low light and high ISO, with a strength slider that blends with the original
 
 PORTRAIT
-- Sharpens faces it finds in the photo and blends them back smoothly. It enhances what is there; it does not invent or change faces
+- Sharpens the faces it finds with the same AI model as Upscale and blends them back smoothly. Like Upscale, it can add fine texture, but it does not generate a new face or change how someone looks
 
 COLORIZE BLACK-AND-WHITE PHOTOS
 - Adds natural-looking colour to old black-and-white photos with an AI colorize model, while keeping the full resolution of the original. Colours are an estimate, not a historical record
@@ -108,7 +108,7 @@ the release build, remove its AI claim before submitting.
 Welcome to Clarivo. Upscale photos 2x, 4x or 8x, unblur, remove noise, sharpen portraits, colorize black-and-white photos and restore old prints, all on your device, with no account.
 ```
 
-## App Review notes (3100 of 4000)
+## App Review notes (3332 of 4000)
 
 ```
 Clarivo enhances photos on the device with bundled Core ML models and image filters. No account, login, in-app purchase or demo credentials. Photos are never uploaded.
@@ -118,7 +118,7 @@ Welcome screen > Get started. After it, Google's consent form appears only where
 
 HOME
 - Choose photos (Apple's picker): one photo opens the editor, 2 to 30 open Batch.
-- Import from Files: the same, from Files.
+- Import from Files: the same, from Files. Files and drag and drop open at most 30 photos; past 30, an alert says how many were left out.
 - Drag and drop images from another app onto Home (iPad, or iOS versions that allow it).
 - Try a sample: six built-in photos, each opens with a matching tool on.
 - Recent: appears filled after a save or share from the editor or Batch, kept 7 days. Open one to Save to Photos, Share, Enhance again or Delete from Recent.
@@ -126,13 +126,13 @@ HOME
 
 EDITOR
 Pick a tool, then use its switch: Upscale (2x, 4x, 8x), Unblur, Remove noise (Light or AI, strength), Portrait (acts only on faces found), Colorize, Restore old photo, Auto fix, Sharpen. Several can be on together.
-Compare: drag the divider, pinch to zoom, drag to move when zoomed, double tap to zoom in and out, touch and hold to see the original (VoiceOver: "Show original" action). Cancel appears while processing. Close asks first if tools are on. Export opens the export screen.
+Compare: drag the divider, pinch to zoom, drag to move when zoomed, double tap to zoom in and out, touch and hold to see the original (VoiceOver: "Show original" action). Cancel appears while processing. Close asks first if tools are on. Export opens the export screen; it is available once the preview for the tools that are on has finished.
 
 EXPORT
 Format JPG, PNG or HEIC (only formats the device can write). Size 1x, 2x, 4x, 8x or custom, limited to 8192 px and 48 MP with a notice. Quality slider for JPG and HEIC. Switch to keep or remove camera details and location. Then Save to Photos, Share or Save to Files.
 
 BATCH (choose 2 or more photos)
-Pick a preset: Auto enhance, Unblur and sharpen, Old photo, Upscale 2x, Upscale 4x, Low light. Remove a photo with its x (when more than two). Continue to export.
+Pick a preset: Auto enhance, Unblur and sharpen, Old photo, Upscale 2x, Upscale 4x, Low light. Remove a photo with its x (when more than two). Continue to export is available once the preview of the chosen preset has finished.
 
 SETTINGS
 Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Report an ad, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.

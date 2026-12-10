@@ -213,7 +213,7 @@ final class ExportModel: ObservableObject {
         for (index, result) in results.enumerated() where !savedToHistory.contains(result.item.url) {
             savedToHistory.insert(result.item.url)
             let title = index < assets.count ? assets[index].title : "Photo"
-            HistoryStore.shared.add(fileAt: result.item.url, title: title, summary: Self.summary(recipe: recipe, size: result.item.pixelSize), image: result.image)
+            HistoryStore.shared.add(fileAt: result.item.url, title: title, summary: Self.summary(recipe: result.operations, size: result.item.pixelSize), image: result.image)
         }
         let show = ReviewPromptTracker.shared.recordExport(outcome, shareSheetOnScreen: shareURLs != nil || filesURLs != nil)
         if show { reviewRequested = true }

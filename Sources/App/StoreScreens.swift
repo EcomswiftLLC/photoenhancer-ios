@@ -93,7 +93,7 @@ enum StoreScreens {
             options.size = .factor(1)
             if let result = try? await ExportRenderer.render(asset, recipe: ops, options: options, cancel: CancelToken(), progress: { _ in }) {
                 HistoryStore.shared.add(fileAt: result.item.url, title: asset.title,
-                                        summary: ExportModel.summary(recipe: ops, size: result.item.pixelSize), image: result.image)
+                                        summary: ExportModel.summary(recipe: result.operations, size: result.item.pixelSize), image: result.image)
             }
         }
     }

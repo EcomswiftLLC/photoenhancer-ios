@@ -33,19 +33,21 @@ enum MediaImport {
         return await Task.detached(priority: .userInitiated) { PhotoAsset.from(data: data, title: title) }.value
     }
 
-    static func assets(fromFiles urls: [URL]) async -> (assets: [PhotoAsset], failed: Int) {
+    /// The first `maxBatch` files; `skipped` counts the ones past the limit, so Home can say they were left out.
+    static func assets(fromFiles urls: [URL]) async -> (assets: [PhotoAsset], failed: Int, skipped: Int) {
         var assets: [PhotoAsset] = []
         var failed = 0
         for url in urls.prefix(maxBatch) {
             if let asset = await asset(fromFile: url) { assets.append(asset) } else { failed += 1 }
         }
-        return (assets, failed)
+        return (assets, failed, max(0, urls.count - maxBatch))
     }
 
-    /// Photos dropped on the window (iPad drag and drop).
-    static func assets(fromDrop providers: [NSItemProvider]) async -> [PhotoAsset] {
+    /// Photos dropped on the window (iPad drag and drop): the first `maxBatch` items, as for Files.
+    static func assets(fromDrop providers: [NSItemProvider]) async -> (assets: [PhotoAsset], failed: Int, skipped: Int) {
         var assets: [PhotoAsset] = []
-        for (index, provider) in providers.prefix(maxBatch).enumerated() {
+        let considered = providers.prefix(maxBatch)
+        for (index, provider) in considered.enumerated() {
             guard provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) else { continue }
             let data: Data? = await withCheckedContinuation { continuation in
                 _ = provider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in
@@ -58,7 +60,24 @@ enum MediaImport {
                 assets.append(asset)
             }
         }
-        return assets
+        return (assets, considered.count - assets.count, max(0, providers.count - maxBatch))
+    }
+
+    /// The alert Home shows after an import that left photos out: (title, message), or nil when all opened.
+    static func importNotice(failed: Int, skipped: Int) -> (title: String, message: String)? {
+        var lines: [String] = []
+        if failed > 0 {
+            lines.append(failed == 1
+                ? "One file is not a photo Clarivo can read (JPEG, HEIC, PNG and most camera formats work)."
+                : "\(failed) files are not photos Clarivo can read (JPEG, HEIC, PNG and most camera formats work).")
+        }
+        if skipped > 0 {
+            lines.append("Clarivo opens up to \(maxBatch) photos at a time, so "
+                + (skipped == 1 ? "1 photo was left out." : "\(skipped) photos were left out.")
+                + " Open them in another batch.")
+        }
+        guard !lines.isEmpty else { return nil }
+        return (failed > 0 ? "Some files could not be opened" : "Up to \(maxBatch) photos at a time", lines.joined(separator: " "))
     }
 }
 

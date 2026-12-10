@@ -111,6 +111,22 @@ final class ExportTests: XCTestCase {
         result.item.deleteFile()
     }
 
+    /// A workspace recipe with Upscale, exported at the original size: Recent must not say "Upscale".
+    func testRecentSummaryNamesOnlyTheAppliedSteps() async throws {
+        let data = TestImages.jpegWithLocation(width: 300, height: 200)
+        let asset = try XCTUnwrap(PhotoAsset.from(data: data, title: "Test"))
+        var options = ExportOptions()
+        options.size = .factor(1)
+        let result = try await ExportRenderer.render(asset, recipe: [.upscale(factor: 4), .autoFix(strength: 0.5)], options: options,
+                                                     enhancer: Enhancer(models: NoModels()), cancel: CancelToken(), progress: { _ in })
+        XCTAssertEqual(result.operations, [.autoFix(strength: 0.5)])
+        XCTAssertEqual(result.item.pixelSize, PixelSize(width: 300, height: 200))
+        let summary = ExportModel.summary(recipe: result.operations, size: result.item.pixelSize)
+        XCTAssertFalse(summary.contains("Upscale"), summary)
+        XCTAssertTrue(summary.hasPrefix("Auto fix"), summary)
+        result.item.deleteFile()
+    }
+
     func testHistoryKeepsAWeek() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("HistoryTest-\(UUID().uuidString)")
         let store = HistoryStore(folder: folder)
@@ -153,13 +169,49 @@ final class ExportTests: XCTestCase {
     func testLicencesAreBundled() {
         let entries = LicensesView.load()
         let names = entries.map(\.name).joined(separator: " ")
-        for required in ["Real-ESRGAN", "DDColor", "ConvNeXt", "Google Mobile Ads", "User Messaging Platform"] {
+        for required in ["Real-ESRGAN", "DDColor", "ConvNeXt", "Mask2Former", "DETR", "ColorFormer", "DeOldify", "fastai",
+                         "Google Mobile Ads", "User Messaging Platform", "Apache License 2.0 (full text)"] {
             XCTAssertTrue(names.contains(required), "Licence for \(required) is missing")
         }
-        XCTAssertTrue(entries.allSatisfy { !$0.text.isEmpty && !$0.license.isEmpty })
-        // The DDColor notice states the conversion changes (Apache 2.0, section 4(b)); ConvNeXt carries its MIT notice.
-        XCTAssertTrue(entries.first { $0.name.hasPrefix("DDColor") }?.text.contains("converted to Core ML") == true)
-        XCTAssertTrue(entries.first { $0.name.hasPrefix("ConvNeXt") }?.text.contains("Permission is hereby granted") == true)
+        XCTAssertTrue(entries.allSatisfy { !$0.text.isEmpty && !$0.license.isEmpty && !$0.copyright.isEmpty })
+        XCTAssertEqual(Set(entries.map(\.name)).count, entries.count, "Licence names must be unique (they are the list ids)")
+        func entry(_ prefix: String) -> LicensesView.Entry? { entries.first { $0.name.hasPrefix(prefix) } }
+
+        // The DDColor notice states the conversion changes (Apache 2.0, section 4(b)) and names every part it derives from.
+        let ddcolor = entry("DDColor")?.text ?? ""
+        XCTAssertTrue(ddcolor.contains("converted to Core ML"))
+        for part in ["ConvNeXt (MIT License)", "Mask2Former (MIT License)", "DETR (Apache License 2.0)",
+                     "ColorFormer (BSD 3-Clause License)", "DeOldify (MIT License)", "fastai"] {
+            XCTAssertTrue(ddcolor.contains(part), "DDColor notice does not mention \(part)")
+        }
+
+        // MIT and BSD parts carry their full notice; each MIT notice keeps its own copyright line.
+        let mit: [(String, String)] = [("ConvNeXt", "Copyright (c) Meta Platforms, Inc. and affiliates."),
+                                       ("Mask2Former", "Copyright (c) 2022 Meta, Inc."),
+                                       ("DeOldify", "Copyright (c) 2018 Jason Antic")]
+        for (name, copyright) in mit {
+            let e = entry(name)
+            XCTAssertEqual(e?.license, "MIT License", name)
+            XCTAssertTrue(e?.text.contains(copyright) == true, "\(name) notice lacks its copyright line")
+            XCTAssertTrue(e?.text.contains("Permission is hereby granted") == true, name)
+            XCTAssertTrue(e?.text.contains("The above copyright notice and this permission notice shall be included") == true, name)
+        }
+        for name in ["Real-ESRGAN", "ColorFormer"] {
+            XCTAssertEqual(entry(name)?.license, "BSD 3-Clause License", name)
+            XCTAssertTrue(entry(name)?.text.contains("Redistributions in binary form must reproduce the above copyright notice") == true, name)
+        }
+        XCTAssertTrue(entry("ColorFormer")?.text.contains("Copyright (C) 2022 THL A29 Limited, a Tencent company.") == true)
+
+        // The full Apache License 2.0 is bundled (not only a link), for DDColor, DETR and fastai.
+        for name in ["DDColor", "DETR", "fastai"] { XCTAssertEqual(entry(name)?.license, "Apache License 2.0", name) }
+        let apache = entry("Apache License 2.0 (full text)")?.text ?? ""
+        XCTAssertTrue(apache.hasPrefix("Apache License\nVersion 2.0, January 2004"))
+        for clause in ["1. Definitions.", "2. Grant of Copyright License.", "3. Grant of Patent License.", "4. Redistribution.",
+                       "5. Submission of Contributions.", "6. Trademarks.", "7. Disclaimer of Warranty.",
+                       "8. Limitation of Liability.", "9. Accepting Warranty or Additional Liability.", "END OF TERMS AND CONDITIONS"] {
+            XCTAssertTrue(apache.contains(clause), "Apache License text lacks \(clause)")
+        }
+        XCTAssertGreaterThan(apache.count, 9_000)
     }
 
     /// Settings > Report an ad (Guideline 2.5.18) opens an email to support with the app name in the subject.

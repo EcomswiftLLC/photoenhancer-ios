@@ -5,7 +5,7 @@ Welcome screen > Get started. After it, Google's consent form appears only where
 
 HOME
 - Choose photos (Apple's picker): one photo opens the editor, 2 to 30 open Batch.
-- Import from Files: the same, from Files.
+- Import from Files: the same, from Files. Files and drag and drop open at most 30 photos; past 30, an alert says how many were left out.
 - Drag and drop images from another app onto Home (iPad, or iOS versions that allow it).
 - Try a sample: six built-in photos, each opens with a matching tool on.
 - Recent: appears filled after a save or share from the editor or Batch, kept 7 days. Open one to Save to Photos, Share, Enhance again or Delete from Recent.
@@ -13,13 +13,13 @@ HOME
 
 EDITOR
 Pick a tool, then use its switch: Upscale (2x, 4x, 8x), Unblur, Remove noise (Light or AI, strength), Portrait (acts only on faces found), Colorize, Restore old photo, Auto fix, Sharpen. Several can be on together.
-Compare: drag the divider, pinch to zoom, drag to move when zoomed, double tap to zoom in and out, touch and hold to see the original (VoiceOver: "Show original" action). Cancel appears while processing. Close asks first if tools are on. Export opens the export screen.
+Compare: drag the divider, pinch to zoom, drag to move when zoomed, double tap to zoom in and out, touch and hold to see the original (VoiceOver: "Show original" action). Cancel appears while processing. Close asks first if tools are on. Export opens the export screen; it is available once the preview for the tools that are on has finished.
 
 EXPORT
 Format JPG, PNG or HEIC (only formats the device can write). Size 1x, 2x, 4x, 8x or custom, limited to 8192 px and 48 MP with a notice. Quality slider for JPG and HEIC. Switch to keep or remove camera details and location. Then Save to Photos, Share or Save to Files.
 
 BATCH (choose 2 or more photos)
-Pick a preset: Auto enhance, Unblur and sharpen, Old photo, Upscale 2x, Upscale 4x, Low light. Remove a photo with its x (when more than two). Continue to export.
+Pick a preset: Auto enhance, Unblur and sharpen, Old photo, Upscale 2x, Upscale 4x, Low light. Remove a photo with its x (when more than two). Continue to export is available once the preview of the chosen preset has finished.
 
 SETTINGS
 Ad privacy choices (only where required), Privacy policy, Clear recent results, Support, Email us, Report an ad, Rate this app (opens the App Store review page), Open-source licences and sample photo credits, Terms of use, Version.

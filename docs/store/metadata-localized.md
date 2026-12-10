@@ -21,7 +21,7 @@ Haz tus fotos más nítidas, limpias y grandes. Clarivo amplía, afina fotos alg
 - Ampliación con IA 2x, 4x y 8x (hasta 8192 píxeles en el lado largo)
 - Afinar fotos algo suaves o movidas, y enfoque con control de intensidad. No deshace un desenfoque fuerte ni recupera lo que la cámara nunca captó
 - Reducir ruido de fotos con poca luz
-- Retrato: enfoca las caras que encuentra, sin inventarlas ni cambiarlas
+- Retrato: enfoca las caras que encuentra con el mismo modelo de IA que la ampliación. Puede añadir textura fina, pero no genera caras nuevas ni cambia el aspecto de nadie
 - Colorear fotos en blanco y negro con colores naturales (los colores son una estimación)
 - Restaurar fotos antiguas: menos rayas y polvo, menos desvaído y tono amarillo
 - Ajuste automático de luz y color
@@ -47,7 +47,7 @@ Rendez vos photos plus nettes, plus propres et plus grandes. Clarivo agrandit, r
 - Agrandissement IA 2x, 4x et 8x (jusqu'à 8192 pixels sur le grand côté)
 - Raffermit les photos légèrement molles ou bougées, avec réglage de netteté. Ne corrige pas un flou important et ne retrouve pas ce que l'appareil n'a jamais capté
 - Réduction du bruit des photos prises en basse lumière
-- Portrait : rend les visages trouvés plus nets, sans les inventer ni les modifier
+- Portrait : rend les visages trouvés plus nets avec le même modèle d'IA que l'agrandissement. Il peut ajouter une texture fine, mais ne crée pas de nouveau visage et ne change pas l'apparence des personnes
 - Colorisation naturelle des photos en noir et blanc (les couleurs sont une estimation)
 - Restauration des photos anciennes : moins de rayures et de poussières, moins de jaunissement
 - Correction automatique de la lumière et des couleurs
@@ -73,7 +73,7 @@ Mach deine Fotos schärfer, sauberer und größer. Clarivo vergrößert, reduzie
 - KI-Vergrößerung 2x, 4x und 8x (bis 8192 Pixel an der langen Seite)
 - Leicht weiche oder verwackelte Fotos straffen, Schärfe mit Regler. Starke Unschärfe lässt sich nicht rückgängig machen, und was die Kamera nie erfasst hat, kommt nicht zurück
 - Rauschen bei wenig Licht reduzieren
-- Porträt: schärft gefundene Gesichter, ohne sie zu erfinden oder zu verändern
+- Porträt: schärft gefundene Gesichter mit demselben KI-Modell wie die Vergrößerung. Es kann feine Textur hinzufügen, erzeugt aber kein neues Gesicht und verändert nicht, wie jemand aussieht
 - Schwarzweißfotos natürlich kolorieren (die Farben sind eine Schätzung)
 - Alte Fotos restaurieren: weniger Kratzer und Staub, weniger Verblassen und Gelbstich
 - Automatische Licht- und Farbkorrektur
@@ -99,7 +99,7 @@ Kostenlos mit Werbung: Die einzige Werbung ist ein kleines Banner am Ende des St
 - AI 放大 2 倍、4 倍、8 倍（长边最高 8192 像素）
 - 让轻微发虚或手抖的照片更清晰一些，锐化强度可调。无法消除严重模糊，也无法找回相机从未拍到的细节
 - 降低弱光照片的噪点
-- 人像：锐化检测到的人脸，不会凭空生成或改变人脸
+- 人像：用与放大相同的 AI 模型锐化检测到的人脸，可能会增加细微纹理，但不会生成新的人脸或改变人的样貌
 - 为黑白照片添加自然色彩（颜色为估计结果）
 - 修复老照片：减少划痕和灰尘，改善褪色和发黄
 - 一键自动调整光线与色彩

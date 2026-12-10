@@ -12,6 +12,8 @@ struct RecentResultView: View {
     @State private var shareURLs: [URL]?
     @State private var status: String?
     @State private var confirmingDelete = false
+    /// The file could not be read (it was cleared or removed after 7 days), so there is nothing to show or save.
+    @State private var missing = false
 
     var body: some View {
         NavigationStack {
@@ -22,6 +24,11 @@ struct RecentResultView: View {
                             Image(uiImage: image).resizable().scaledToFit()
                                 .clipShape(RoundedRectangle(cornerRadius: CV.Radius.tile, style: .continuous))
                                 .accessibilityLabel(Text(item.title))
+                        } else if missing {
+                            Label("This result is no longer on this device.", systemImage: "exclamationmark.triangle")
+                                .font(CV.Font.callout).foregroundStyle(CV.Palette.warning)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, minHeight: 120)
                         } else {
                             ProgressView().tint(CV.Palette.glacier).frame(height: 280)
                         }
@@ -34,12 +41,14 @@ struct RecentResultView: View {
                     }
                     Button { save() } label: { Label("Save to Photos", systemImage: "photo.on.rectangle") }
                         .buttonStyle(.cvPrimaryWide)
+                        .disabled(missing)
                     HStack(spacing: CV.Space.s) {
                         Button { share() } label: { Label("Share", systemImage: "square.and.arrow.up") }
                             .buttonStyle(.cvSecondaryWide)
                         Button { enhanceAgain() } label: { Label("Enhance again", systemImage: "wand.and.stars") }
                             .buttonStyle(.cvSecondaryWide)
                     }
+                    .disabled(missing)
                     Button(role: .destructive) { confirmingDelete = true } label: {
                         Label("Delete from Recent", systemImage: "trash").foregroundStyle(CV.Palette.danger)
                     }
@@ -80,6 +89,7 @@ struct RecentResultView: View {
                 image = await Task.detached(priority: .userInitiated) { () -> UIImage? in
                     ImageDecoder.decode(url: url, maxPixel: 2400).map { UIImage(cgImage: $0) }
                 }.value
+                missing = image == nil
             }
         }
         .preferredColorScheme(.dark)
